@@ -1,9 +1,27 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>RedKey RSS Feed</title><link>https://redkey.tech/feed.xml</link><description>All The Cyber Things.</description><atom:link href="https://redkey.tech/feed.xml" rel="self"/><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Mon, 14 Dec 2026 22:59:18 +0000</lastBuildDate><item><title>NSPM-19: What Security Leaders at Federal Agencies Need to Know</title><link>https://blog.qualys.com/category/qualys-insights</link><description>On December 11, the White House issued National Security Presidential Memorandum 19, &amp;#8220;Strengthening American Cybersecurity in the Era of Super Intelligence.&amp;#8221; It gives every federal civilian agency a set of dated cybersecurity tasks, and it puts the Office of the National Cyber Director (ONCD), part of the White House, in charge of tracking them. If [&amp;#8230;]</description><content:encoded>&lt;p class="wp-block-paragraph"&gt;On December 11, the White House issued &lt;a href="https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/" rel="noopener" target="_blank"&gt;National Security Presidential Memorandum 19&lt;/a&gt;, &amp;#8220;Strengthening American Cybersecurity in the Era of Super Intelligence.&amp;#8221; It gives every federal civilian agency a set of dated cybersecurity tasks, and it puts the Office of the National Cyber Director (ONCD), part of the White House, in charge of tracking them.&lt;/p&gt;
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>RedKey RSS Feed</title><link>https://redkey.tech/feed.xml</link><description>All The Cyber Things.</description><atom:link href="https://redkey.tech/feed.xml" rel="self"/><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Tue, 15 Dec 2026 04:59:15 +0000</lastBuildDate><item><title>ISC Stormcast For Tuesday, December 15th, 2026 https://isc.sans.edu/podcastdetail/10218, (Tue, Dec 15th)</title><link>https://isc.sans.edu/diary/rss/33624</link><description>(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.</description><content:encoded>(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.</content:encoded><guid isPermaLink="false">https://isc.sans.edu/diary/rss/33624</guid></item><item><title>NSPM-19: What Security Leaders at Federal Agencies Need to Know</title><link>https://blog.qualys.com/category/qualys-insights</link><description>On December 11, the White House issued National Security Presidential Memorandum 19, &amp;#8220;Strengthening American Cybersecurity in the Era of Super Intelligence.&amp;#8221; It gives every federal civilian agency a set of dated cybersecurity tasks, and it puts the Office of the National Cyber Director (ONCD), part of the White House, in charge of tracking them. If [&amp;#8230;]</description><content:encoded>&lt;p class="wp-block-paragraph"&gt;On December 11, the White House issued National Security Presidential Memorandum 19, &amp;#8220;Strengthening American Cybersecurity in the Era of Super Intelligence.&amp;#8221; It gives every federal civilian agency a set of dated cybersecurity tasks, and it puts the Office of the National Cyber Director (ONCD), part of the White House, in charge of tracking them.&lt;/p&gt;
 
 
 
-&lt;p class="wp-block-paragraph"&gt;If you lead security at an agency or a component, most of what the memo asks will look familiar. A few things are new, and those deserve your attention first. This post covers why the memo exists, what it requires, a summary of the parts you are already doing, and what has changed.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;If you lead security at an agency or a component, most of what the memo asks will look familiar. What&amp;#8217;s new is who is asking, how fast, and who in your agency answers for it. This post covers why the memo exists, what it requires, which parts you are already doing under CISA directives and FISMA, what has changed, and how a Risk Operations Center built on Qualys turns the data you already collect into the deliverables ONCD will expect.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;&lt;strong&gt;Key Takeaways&lt;/strong&gt;&lt;/h3&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;The first deadline is December 26, 2026.&lt;/strong&gt; Each agency head must name an Action Officer, the agency&amp;#8217;s point of contact on a White House tracker.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Most of the work isn&amp;#8217;t new.&lt;/strong&gt; Asset inventory, risk-based remediation and end-of-life replacement already sit under BOD 23-01, 26-04, 26-02 and FISMA. Those obligations now run in parallel with NSPM-19.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Three things are new:&lt;/strong&gt; a reporting line to ONCD and NSC staff, firm timelines through December 2027, and a &amp;#8220;deeper&amp;#8221; vulnerability analysis of system artifacts that each agency must scope.&lt;/li&gt;
+&lt;/ul&gt;
 
 
 
@@ -11,11 +29,11 @@
 
 
 
-&lt;h2 class="wp-block-heading" id="the-conditions-that-prompted-nspm-19"&gt;The conditions that prompted NSPM-19&lt;/h2&gt;
+&lt;h2 class="wp-block-heading" id="the-conditions-that-prompted-nspm-19"&gt;The Conditions that Prompted NSPM-19&lt;/h2&gt;
 
 
 
-&lt;p class="wp-block-paragraph"&gt;AI has permanently changed the threat landscape. &lt;a href="https://blog.qualys.com/product-tech/2026/11/15/artex-moves-at-machine-speed-what-risk-owners-need-to-change" rel="noopener" target="_blank"&gt;Tools&lt;/a&gt; that find and exploit weaknesses at machine speed are now in attackers&amp;#8217; hands, and they shrink the time defenders have between a flaw appearing and an adversary exploiting it.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;AI has permanently changed the threat landscape. &lt;a href="https://blog.qualys.com/product-tech/2026/11/15/artex-moves-at-machine-speed-what-risk-owners-need-to-change" rel="noopener" target="_blank"&gt;Tools&lt;/a&gt; that find and exploit weaknesses at machine speed are now in attackers&amp;#8217; hands, and they shrink the time defenders have between a flaw appearing and an adversary exploiting it. The volume problem is accelerating. 2026 is on track to nearly triple the CVE volume of 2025, and the CVE count of Patch Tuesday has gone up more than 10x year-over-year. Yet the trend is less than one percent of vulnerabilities are weaponized.&lt;/p&gt;
 
 
 
@@ -31,7 +49,7 @@
 
 
 
-&lt;h2 class="wp-block-heading" id="understanding-nspm-19-requirements"&gt;Understanding NSPM-19 requirements&lt;/h2&gt;
+&lt;h2 class="wp-block-heading" id="understanding-nspm-19-requirements"&gt;Understanding NSPM-19 Requirements&lt;/h2&gt;
 
 
 
@@ -51,7 +69,7 @@
 
 
 
-&lt;h2 class="wp-block-heading" id="familiar-territory-what-has-been-mandated-before"&gt;Familiar territory: what has been mandated before&lt;/h2&gt;
+&lt;h2 class="wp-block-heading" id="familiar-territory-what-has-been-mandated-before"&gt;Familiar Territory: What has been Mandated Before&lt;/h2&gt;
 
 
 
@@ -77,11 +95,11 @@
 
 
 
-&lt;p class="wp-block-paragraph"&gt;Either way, an agency that is current on its BODs already holds most of the data the memo asks for.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Either way, an agency that is current on its BODs already holds most of the data the memo asks for. The practical question is whether that data lives in one place, stays current, and can be handed to the Action Officer without a manual data call to every component.&lt;/p&gt;
 
 
 
-&lt;h2 class="wp-block-heading" id="covering-new-ground-whats-new-in-nspm-19"&gt;Covering new ground: what&amp;#8217;s new in NSPM-19&lt;/h2&gt;
+&lt;h2 class="wp-block-heading" id="covering-new-ground-whats-new-in-nspm-19"&gt;Covering New Ground: What&amp;#8217;s New in NSPM-19&lt;/h2&gt;
 
 
 
@@ -105,67 +123,173 @@
 
 
 
-&lt;p class="wp-block-paragraph"&gt;It&amp;#8217;s important to emphasize one point: NSPM-19 provides no new funding for Federal Civilian Executive Branch (FCEB) agency cyber initiatives. The programs in question are existing grants to states, localities, and infrastructure operators, and the memo as a whole is subject to available appropriations. What it signals is that carrots and sticks are coming, and agencies that run grant programs should expect to be pulled into the review.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;It&amp;#8217;s important to emphasize one point: NSPM-19 provides no new funding for Federal Civilian Executive Branch (FCEB) agency cyber initiatives. The programs in question are existing grants to states, localities, and infrastructure operators, and the memo as a whole is subject to available appropriations. What it signals is that carrots and sticks are coming, and agencies that run grant programs should expect to be pulled into the review. For security leaders, that makes consolidation a budget strategy: every report that comes from data you already collect is staff time freed for remediation.&lt;/p&gt;
 
 
 
-&lt;h2 class="wp-block-heading" id="how-qualys-helps-fceb-agencies-meet-nspm-19"&gt;How Qualys helps FCEB agencies meet NSPM-19&lt;/h2&gt;
+&lt;h2 class="wp-block-heading" id="how-qualys-helps-agencies-operationalize-nspm-19"&gt;How Qualys Helps Agencies Operationalize NSPM-19&lt;/h2&gt;
 
 
 
-&lt;p class="wp-block-paragraph"&gt;Most of what NSPM-19 asks for is asset, exposure, and remediation data, kept current and ready to report. Qualys brings that data into one platform, which is &lt;a href="https://www.qualys.com/company/newsroom/news-releases/usa/qualys-achieves-fedramp-high-authorization" rel="noopener" target="_blank"&gt;FedRAMP High authorized&lt;/a&gt; for government use.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;NSPM-19 asks every agency to answer four questions on a White House timeline. What do we have exposed to the internet? Which of it matters most? What is actually exploitable? And what have we done about it? Most agencies hold pieces of those answers in separate tools owned by separate components, and the memo&amp;#8217;s deadlines leave little time to stitch them together by hand.&lt;/p&gt;
 
 
 
-&lt;h3 class="wp-block-heading"&gt;Asset inventory&lt;/h3&gt;
+&lt;p class="wp-block-paragraph"&gt;Qualys answers them in one place. The Qualys Enterprise TruRisk Platform, delivered through the FedRAMP High authorized Qualys Government Platform, gives agencies a federal Risk Operations Center (ROC). A ROC is a continuous loop: discover every asset, prioritize and validate exposures, eliminate the risk, and prove the result. The same data that satisfies BOD 23-01, BOD 26-04, BOD 26-02 and FISMA becomes the evidence your Action Officer sends to ONCD. Collect it once; report it to everyone who asks.&lt;/p&gt;
 
 
 
-&lt;p class="wp-block-paragraph"&gt;Qualys continuously discovers internet-facing assets, including ones an agency didn&amp;#8217;t know it had, and flags risks. A specially-crafted packet maps domains and IP addresses to backend hosts and systems, providing evidence that an asset can actually be reached from the internet and stating through which external gateway it can be reached. The output is a dynamic inventory that stays current.&lt;/p&gt;
+&lt;h3 class="wp-block-heading"&gt;NSPM-19 Tasks Mapped to Qualys&lt;/h3&gt;
 
 
 
-&lt;h3 class="wp-block-heading"&gt;OT and IoT device management&lt;/h3&gt;
+&lt;figure class="wp-block-table is-style-stripes"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Deadline&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;NSPM-19 task&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;How Qualys helps&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;What the Action Officer gets&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;26-Dec-26&lt;/td&gt;&lt;td&gt;Name an Action Officer&lt;/td&gt;&lt;td&gt;Enterprise TruRisk Management (ETM) as the single source of truth across components&lt;/td&gt;&lt;td&gt;One view of agency-wide status, without a data call&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;10-Jan-27&lt;/td&gt;&lt;td&gt;Dynamic inventory of internet-facing IT and OT&lt;/td&gt;&lt;td&gt;CyberSecurity Asset Management (CSAM) and External Attack Surface Management (EASM), plus 100+ connectors into ETM&lt;/td&gt;&lt;td&gt;Live inventory of IT, OT and IoT, with inbound and outbound reachability proof per asset&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;9-Feb-27&lt;/td&gt;&lt;td&gt;Identify high-impact systems; set deeper-scan parameters&lt;/td&gt;&lt;td&gt;Asset criticality and mission tags; InstaScan, TruConfirm, TotalAppSec, TotalCloud&lt;/td&gt;&lt;td&gt;High-impact list and documented scan scope&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Mar 11, 2027 + 60 days after inventory&lt;/td&gt;&lt;td&gt;Assess every system; remediate, document compensating controls, or remove exposure&lt;/td&gt;&lt;td&gt;TruRisk prioritization, Agent Val and TruConfirm validation, TruRisk Eliminate 2.0 with TruConfidence (including compensating controls)&lt;/td&gt;&lt;td&gt;Validated findings, fix records, compensating-control evidence&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;9-Jun-27&lt;/td&gt;&lt;td&gt;Extend deeper analysis to all systems&lt;/td&gt;&lt;td&gt;Same capabilities, scaled agency-wide&lt;/td&gt;&lt;td&gt;Coverage metrics by system&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;11-Dec-27&lt;/td&gt;&lt;td&gt;Remove or replace end-of-life systems under a roadmap&lt;/td&gt;&lt;td&gt;CSAM end-of-life and end-of-support tracking, folded into TruRisk&lt;/td&gt;&lt;td&gt;Risk-ranked replacement roadmap&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;No date yet&lt;/td&gt;&lt;td&gt;Two written summaries to ONCD and NSC staff&lt;/td&gt;&lt;td&gt;ETM dashboards, TruRisk Insights, ROCky natural-language queries&lt;/td&gt;&lt;td&gt;Board-ready reporting on findings, gaps and milestones&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
 
 
 
-&lt;p class="wp-block-paragraph"&gt;Qualys Enterprise TruRisk Management ingests data from a variety of sources, including application security tools, cloud security products, OT/IoT security platforms, and more. As a result, customers can maintain a single unified inventory of all assets and exposures across all environments.&lt;/p&gt;
+&lt;h3 class="wp-block-heading"&gt;Build the Inventory Once, For Every Mandate&lt;/h3&gt;
 
 
 
-&lt;h3 class="wp-block-heading"&gt;Risk-based remediation&lt;/h3&gt;
+&lt;p class="wp-block-paragraph"&gt;Qualys CSAM and EASM keep a live inventory of internet-facing assets, not a one-time list. They find assets an agency didn&amp;#8217;t know it had and flag risky open ports, so the inventory stays current as the environment changes.&lt;/p&gt;
 
 
 
-&lt;p class="wp-block-paragraph"&gt;Qualys scores every finding by real-world risk and tracks it against the applicable remediation deadline. Automated remediation runs from the same platform, so findings are closed after they have been patched or otherwise mitigated.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Because the same inventory covers all IP-addressable assets, it meets BOD 23-01&amp;#8217;s broader scope and NSPM-19&amp;#8217;s internet-facing subset at the same time. Agencies can import FIPS 199 impact ratings and mission context from their CMDB as tags, then filter every dashboard and report by high-impact systems.&lt;/p&gt;
 
 
 
-&lt;h3 class="wp-block-heading"&gt;End-of-life systems&lt;/h3&gt;
+&lt;h3 class="wp-block-heading"&gt;Prove Internet Exposure, in Both Directions&lt;/h3&gt;
 
 
 
-&lt;p class="wp-block-paragraph"&gt;Qualys tracks end-of-life and end-of-support hardware and software, with up to 12 months of advance notice. That gives agencies the evidence base for a replacement roadmap.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;An inventory lists what an agency owns. NSPM-19 also asks which systems the internet can reach, and which exposure isn&amp;#8217;t operationally necessary. A firewall rule or an IP list can&amp;#8217;t prove that; observed traffic can. Qualys answers both questions for each asset, recording the source and time of each proof.&lt;/p&gt;
 
 
 
-&lt;h3 class="wp-block-heading"&gt;High-impact systems&lt;/h3&gt;
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Outside to inside: can the internet reach this asset?&lt;/strong&gt; A Qualys external scan reads the Cloud Agent&amp;#8217;s identifier through a public IP, confirming that the IP and port reach that specific asset behind NAT. Cloud connectors add the public IPs that AWS, Azure, GCP and OCI attach to each instance. A tagged probe from a Qualys external scanner, detected by the Cloud Agent when it arrives, proves exposure through firewalls, NAT and load balancers on any port the agency exposes.&lt;/li&gt;
 
 
 
-&lt;p class="wp-block-paragraph"&gt;Asset criticality and mission context let teams mark high-impact systems and filter every view by them.&lt;/p&gt;
+&lt;li&gt;&lt;strong&gt;Inside to outside: can this asset reach the internet, and from which public IP?&lt;/strong&gt; Each Cloud Agent check-in shows the public IP the asset uses to leave the network. An egress check calls a dedicated Qualys point of presence on port 443 and confirms the path and the public IP the traffic left from. A blocked call is recorded with its reason, which helps agencies show that sensitive enclaves can&amp;#8217;t reach out.&lt;/li&gt;
 
 
 
-&lt;h3 class="wp-block-heading"&gt;Reporting&lt;/h3&gt;
+&lt;li&gt;&lt;strong&gt;One record per asset.&lt;/strong&gt; Every public IP an asset is reached from or leaves through sits on that asset, with the method that proved it. Teams can start from any public IP in an alert or finding and see every asset behind it.&lt;/li&gt;
+&lt;/ul&gt;
 
 
 
-&lt;p class="wp-block-paragraph"&gt;Dashboards and reports show inventory coverage, open findings, and remediation status, the raw material for the written summaries ONCD expects.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;That evidence is what the March 11 task needs: proof of which exposure exists, and proof that unnecessary exposure was removed.&lt;/p&gt;
 
 
 
-&lt;p class="wp-block-paragraph"&gt;Across all of this, Qualys applies AI to confirm which findings are exploitable on live assets and to prioritize and guide remediation. That fits the memo&amp;#8217;s call to use AI tools where they are authorized, appropriate, and effective.&lt;/p&gt;
+&lt;h3 class="wp-block-heading"&gt;Bring OT and IoT into the same inventory&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;NSPM-19 puts OT systems in the internet-facing inventory, but most agencies already track OT and IoT devices in a dedicated tool. ETM connectors pull that data over each vendor&amp;#8217;s API on a schedule, so agencies don&amp;#8217;t need new scans of sensitive OT networks.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;ETM matches each device to the same asset across sources, normalizes the data and scores it with TruRisk. OT and IoT findings then sit in the same prioritized list, and the same ONCD-ready report, as IT findings.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Separate real risk from noise, and prove compensating controls&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Qualys TruRisk scores every finding by exploitability, threat intelligence, asset criticality and exposure. ETM includes CISA BOD 26-04 dashboards that apply the directive&amp;#8217;s four urgency factors and track each finding against its deadline.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Prioritization alone still leaves guesswork. Qualys TruConfirm runs production-safe exploit validation, and Agent Val, its agentic AI layer, exploits, mitigates and revalidates exposures against compensating controls continuously. That matters for NSPM-19, which lets agencies document compensating controls rather than patch. With Qualys, that documentation is a validation result, not a judgment call.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Scope the &amp;#8220;deeper&amp;#8221; vulnerability analysis&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;NSPM-19 leaves each agency to define its deeper analysis of system artifacts. Qualys gives agencies room to set that scope, starting with high-impact systems: authenticated, agent-based assessment; InstaScan, which flags newly disclosed vulnerabilities a median of 14 minutes after disclosure without a new scan; TotalAppSec for web applications and APIs; and TotalCloud for cloud workloads and containers, now also FedRAMP High authorized.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Eliminate risk at machine speed with Autonomous RemOps&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;BOD 26-04 counts any action that eliminates a vulnerability as remediation, including mitigation, isolation or uninstalling software. That flexibility matters, because patch automation was never the real bottleneck. Confidence that a change won&amp;#8217;t cause an outage is. Qualys TruRisk Eliminate 2.0 with TruConfidence closes that gap with Autonomous RemOps: a continuous Decide, Execute, Prove loop that joins security and IT operations.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Decide what to fix, and how.&lt;/strong&gt; ETM and Agent Val confirm which exposures must be fixed, and TruConfirm credits controls already in place, so teams fix the minimum. TruConfidence then picks the safest, most effective path: patch, mitigate, uninstall, isolate or apply a custom fix.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image"&gt;&lt;a href="https://blog.qualys.com/wp-content/uploads/2026/12/Screenshot-2026-12-14-at-8.07.49-PM-scaled.png"&gt;&lt;img alt="" class="wp-image-44837" height="1405" src="https://blog.qualys.com/wp-content/uploads/2026/12/Screenshot-2026-12-14-at-8.07.49-PM-scaled.png" width="2560" /&gt;&lt;/a&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Act when patching isn&amp;#8217;t the answer.&lt;/strong&gt; Patchless remediation and third-party mitigation intelligence activate compensating controls through the security tools agencies already run at the perimeter and on endpoints. Exposure drops while a permanent fix is planned, and the agency has a documented compensating control to report under NSPM-19.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image"&gt;&lt;a href="https://blog.qualys.com/wp-content/uploads/2026/12/Screenshot-2026-12-14-at-8.16.28-PM-scaled.png"&gt;&lt;img alt="" class="wp-image-44838" height="1614" src="https://blog.qualys.com/wp-content/uploads/2026/12/Screenshot-2026-12-14-at-8.16.28-PM-scaled.png" width="2560" /&gt;&lt;/a&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Reach every corner of the attack surface.&lt;/strong&gt; Remediation extends beyond agent-based endpoints to perimeter devices, cloud assets and applications. Assets that can&amp;#8217;t run an agent are covered through Qualys scanners and existing integrations.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Execute without disruption.&lt;/strong&gt; An AI-powered Patch Reliability Score predicts whether a patch is safe before it runs. Agent Sara deploys in agency-defined waves, and peer-to-peer distribution speeds delivery across large estates.&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image"&gt;&lt;a href="https://blog.qualys.com/wp-content/uploads/2026/12/Reliability_Details-scaled.png"&gt;&lt;img alt="" class="wp-image-44839" height="1140" src="https://blog.qualys.com/wp-content/uploads/2026/12/Reliability_Details-scaled.png" width="2560" /&gt;&lt;/a&gt;&lt;/figure&gt;
+
+
+
+&lt;figure class="wp-block-image"&gt;&lt;a href="https://blog.qualys.com/wp-content/uploads/2026/12/Reliability_Catalog-scaled.png"&gt;&lt;img alt="" class="wp-image-44840" height="1542" src="https://blog.qualys.com/wp-content/uploads/2026/12/Reliability_Catalog-scaled.png" width="2560" /&gt;&lt;/a&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Prove it held.&lt;/strong&gt; After every action, health monitoring through integrations with application performance monitoring (APM) platforms watches for service impact and pauses or rolls back on anomalies. AI-powered Patch Failure Analysis explains any failure in plain language and recommends the fix. Every verified fix becomes a remediation milestone for the ONCD summaries.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This is proven in production. Qualys has deployed more than 500 million patches, over 200 million of them autonomously, with a rollback rate under 0.1%. TruRisk Eliminate customers close known exploited vulnerabilities on internet-facing assets in 14 days on average, compared with 49 days for non-customers. For a zero-day, that adds up to a fix closed in one shift: detect and prioritize at hour 0, validate at hour 1, remediate at hour 4, and revalidate by hour 8.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Turn End-of-Life Tracking into a Roadmap&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;CSAM tracks end-of-life and end-of-support hardware and software up to 12 months in advance and folds that status into TruRisk, so unsupported technology with exploitable vulnerabilities rises to the top. An executive-ready end-of-life report gives agencies the prioritized roadmap NSPM-19 calls for, and the evidence to support appropriations requests. The same data covers BOD 26-02&amp;#8217;s end-of-support edge devices, and until those devices are replaced, TruRisk Eliminate can apply available mitigations to reduce their exposure.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Give the Action Officer the summaries ONCD Expects&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;ETM dashboards show inventory coverage, validated open findings, remediation progress against deadlines, and trends over time. TruRisk Insights gives leaders plain-language summaries and next-best actions, and ROCky lets staff ask questions of the data in natural language instead of waiting on a report. When ONCD sets the format for the two summaries, the data is already there.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The memo also requires agencies to protect inventories and assessments as controlled unclassified information where appropriate. The Qualys Government Platform is FedRAMP High authorized, aligned with NIST SP 800-53 high-impact controls, and gives agencies 400+ inherited controls for FISMA, OMB and Zero Trust reporting.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;AI Defenders Can Put to Work Today&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;NSPM-19 directs agencies to use advanced AI tools where they are authorized, appropriate and effective. Qualys applies agentic AI across the ROC to detect new exposures, confirm which are exploitable, and drive remediation, under guardrails that agency teams set and control. Agencies can meet machine-speed attacks with machine-speed defense. &lt;/p&gt;
 
 
 
@@ -173,7 +297,7 @@
 
 
 
-&lt;p class="has-text-align-center wp-block-paragraph"&gt;&lt;strong&gt;Learn more by requesting a demo today. &lt;/strong&gt;&lt;/p&gt;
+&lt;p class="has-text-align-center wp-block-paragraph"&gt;&lt;strong&gt;Get your NSPM-19 readiness briefing.&lt;/strong&gt; Qualys public sector experts will map your existing BOD and FISMA data to the memo&amp;#8217;s tasks and show where the gaps are, ahead of the January 10 inventory deadline.&lt;/p&gt;
 
 
 
@@ -189,30 +313,42 @@
 
 
 
-&lt;p class="wp-block-paragraph"&gt;NSPM-19 asks for little that agencies haven&amp;#8217;t been asked for before. What changes is who is asking, who is watching, and who in your agency answers for it.&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;Keeps the published opening line and the three steps (lightly tightened), adds a fourth step that bridges to Qualys, and ends on a forward-looking close and CTA. It repeats the briefing CTA so readers who skip the product section still see it.&lt;/p&gt;
 
 
 
-&lt;p class="wp-block-paragraph"&gt;There are three steps worth taking now:&lt;/p&gt;
+&lt;p class="wp-block-paragraph"&gt;The recent run of intrusions shows the stakes. Adversaries are using AI to find and exploit weaknesses at machine speed, and a memo alone won&amp;#8217;t change that. What will is follow-through at ONCD and inside each agency, and a way of working that discovers, validates and eliminates risk as fast as it appears. Agencies that run that loop in one place will meet NSPM-19&amp;#8217;s deadlines with data they already have, and be ready for whatever the next directive asks.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;NSPM-19 asks for little that agencies haven&amp;#8217;t been asked for before. What changes is who is asking, how fast, and who in your agency answers for it.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Steps worth taking now:&lt;/p&gt;
 
 
 
 &lt;ol class="wp-block-list"&gt;
-&lt;li&gt;Make sure the head of your agency appoints an Action Officer before December 26. Develop a process for how components will feed the Action Officer the information required by NSPM-19.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Appoint the Action Officer by December 26.&lt;/strong&gt; Then set the process for how components will feed that officer the information NSPM-19 requires.&lt;/li&gt;
 
 
 
-&lt;li&gt;Map your existing BOD and FISMA data to the memo&amp;#8217;s tasks, and note the gaps.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Map your existing BOD and FISMA data to the memo&amp;#8217;s tasks.&lt;/strong&gt; Note the gaps, starting with the January 10 inventory of internet-facing IT and OT.
+&lt;ol class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Scope the deeper vulnerability analysis early.&lt;/strong&gt; Start with high-impact systems, which are due for identification by February 9.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;/li&gt;
 
 
 
-&lt;li&gt;Watch for ONCD guidance on the format and timing of the two summaries, and on how the memo squares with existing CISA reporting.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Watch for ONCD guidance&lt;/strong&gt; on the format and timing of the two summaries, and on how the memo fits with existing CISA reporting.&lt;/li&gt;
 &lt;/ol&gt;
 
 
 
-&lt;p class="wp-block-paragraph"&gt;The recent run of intrusions shows the stakes. Whether this memo changes outcomes will depend on the follow-through at ONCD and inside each agency.&lt;/p&gt;</content:encoded><guid isPermaLink="false">https://blog.qualys.com/?p=44808</guid><category>Product and Tech</category><category>Qualys Insights</category><category>NSPM-19</category><category>Public Sector</category></item><item><title>Hackers poison Popup Maker plugin feed to backdoor WordPress websites</title><link>https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/</link><description>Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]</description><guid isPermaLink="false">https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/</guid><category>Security</category></item><item><title>Official Windows Mailbird installer compromised to push malware</title><link>https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/</link><description>An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]</description><guid isPermaLink="false">https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/</guid><category>Security</category></item><item><title>Critical Python fastcore flaw unpatched 5 months after disclosure</title><link>https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/</link><description>A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]</description><guid isPermaLink="false">https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/</guid><category>Security</category></item><item><title>Agentic offensive framework used in software supply chain attack affecting hundreds</title><link>https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/</link><description>&lt;p&gt;Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and recover with Microsoft Defender.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"&gt;Agentic offensive framework used in software supply chain attack affecting hundreds&lt;/a&gt; appeared first on &lt;a href="https://www.microsoft.com/en-us/security/blog"&gt;Microsoft Security Blog&lt;/a&gt;.&lt;/p&gt;</description><content:encoded>&lt;aside class="table-of-contents-block accordion wp-block-bloginabox-theme-table-of-contents" id="accordion-9258040d-4658-451c-b9d0-5d8113dd3fc4"&gt;
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;</content:encoded><guid isPermaLink="false">https://blog.qualys.com/?p=44808</guid><category>Product and Tech</category><category>Qualys Insights</category><category>NSPM-19</category><category>Public Sector</category></item><item><title>Hackers poison Popup Maker plugin feed to backdoor WordPress websites</title><link>https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/</link><description>Hackers abused the official notification feed for the Popup Maker WordPress plugin in a supply-chain attack to distribute malicious JavaScript. [...]</description><guid isPermaLink="false">https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/</guid><category>Security</category></item><item><title>Official Windows Mailbird installer compromised to push malware</title><link>https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/</link><description>An official installer and update packages for the Mailbird email client were modified in a supply-chain attack to deliver malware that provided attackers with access to Windows systems. [...]</description><guid isPermaLink="false">https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/</guid><category>Security</category></item><item><title>Critical Python fastcore flaw unpatched 5 months after disclosure</title><link>https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/</link><description>A critical vulnerability in the widely used Python library fastcore remains unpatched months after it was responsibly disclosed to the maintainer and proof-of-concept exploit code became available. [...]</description><guid isPermaLink="false">https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/</guid><category>Security</category></item><item><title>Agentic offensive framework used in software supply chain attack affecting hundreds</title><link>https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/</link><description>&lt;p&gt;Signs of AI-agent operation surface in Stealer, a credential stealer delivered through a trusted diagnostic software updater. Learn how agentic naming patterns appear across the attack chain and how to detect, contain, and recover with Microsoft Defender.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"&gt;Agentic offensive framework used in software supply chain attack affecting hundreds&lt;/a&gt; appeared first on &lt;a href="https://www.microsoft.com/en-us/security/blog"&gt;Microsoft Security Blog&lt;/a&gt;.&lt;/p&gt;</description><content:encoded>&lt;aside class="table-of-contents-block accordion wp-block-bloginabox-theme-table-of-contents" id="accordion-ebae161a-00e3-4eca-ac17-6da2403364e4"&gt;
 	&lt;button class="btn btn-collapse" type="button"&gt;
 		&lt;span class="table-of-contents-block__label"&gt;In this article&lt;/span&gt;
 		&lt;span class="table-of-contents-block__current"&gt;&lt;/span&gt;
@@ -221,7 +357,7 @@
 			&lt;path d="M15.7761 11L18 8.82043L9 0L0 8.82043L2.22394 11L9 4.35913L15.7761 11Z" fill="currentColor"&gt;
 		&lt;/svg&gt;
 	&lt;/button&gt;
-	&lt;div class="table-of-contents-block__collapse-wrapper collapse show" id="accordion-collapse-9258040d-4658-451c-b9d0-5d8113dd3fc4"&gt;
+	&lt;div class="table-of-contents-block__collapse-wrapper collapse show" id="accordion-collapse-ebae161a-00e3-4eca-ac17-6da2403364e4"&gt;
 		&lt;div class="table-of-contents-block__content"&gt;
 			&lt;ol class="table-of-contents-block__list"&gt;&lt;li class="table-of-contents-block__list-item"&gt;&lt;a class="table-of-contents-block__list-item-link" href="https://www.microsoft.com/en-us/security/blog/feed/#attack-chain-overview"&gt;Attack chain overview&lt;/a&gt;&lt;/li&gt;&lt;li class="table-of-contents-block__list-item"&gt;&lt;a class="table-of-contents-block__list-item-link" href="https://www.microsoft.com/en-us/security/blog/feed/#use-of-an-agentic-offensive-framework"&gt;Use of an agentic offensive framework&lt;/a&gt;&lt;/li&gt;&lt;li class="table-of-contents-block__list-item"&gt;&lt;a class="table-of-contents-block__list-item-link" href="https://www.microsoft.com/en-us/security/blog/feed/#technical-analysis"&gt;Technical analysis&lt;/a&gt;&lt;/li&gt;&lt;li class="table-of-contents-block__list-item"&gt;&lt;a class="table-of-contents-block__list-item-link" href="https://www.microsoft.com/en-us/security/blog/feed/#mitigation-protection-and-response-recommendations"&gt;Mitigation, protection, and response recommendations&lt;/a&gt;&lt;/li&gt;&lt;li class="table-of-contents-block__list-item"&gt;&lt;a class="table-of-contents-block__list-item-link" href="https://www.microsoft.com/en-us/security/blog/feed/#indicators-of-compromise-iocs"&gt;Indicators of Compromise (IOCs)&lt;/a&gt;&lt;/li&gt;&lt;/ol&gt;		&lt;/div&gt;
 	&lt;/div&gt;
@@ -432,11 +568,11 @@
 
 
 &lt;ul class="wp-block-list"&gt;
-&lt;li class="wp-block-list-item"&gt;&lt;strong&gt;Text uploads:&lt;/strong&gt; Command output is split into plain-text chunks. Requests append ?h=&amp;lt;host&gt;_&amp;lt;tag&gt;_p&amp;lt;part&gt;&amp;amp;t=v10, with the text chunk in the body.&lt;/li&gt;
+&lt;li class="wp-block-list-item"&gt;&lt;strong&gt;Text uploads:&lt;/strong&gt; Command output is split into plain-text chunks. Requests append ?h=&amp;lt;host&amp;gt;_&amp;lt;tag&amp;gt;_p&amp;lt;part&amp;gt;&amp;amp;t=v10, with the text chunk in the body.&lt;/li&gt;
 
 
 
-&lt;li class="wp-block-list-item"&gt;&lt;strong&gt;File uploads:&lt;/strong&gt; File contents are Base64-encoded and split into parts. Requests append ?h=&amp;lt;host&gt;_B64_&amp;lt;label&gt;_p&amp;lt;part&gt;&amp;amp;t=f10, with the body F|&amp;lt;label&gt;|&amp;lt;total-base64-character-count&gt;|&amp;lt;chunk&gt;.&lt;/li&gt;
+&lt;li class="wp-block-list-item"&gt;&lt;strong&gt;File uploads:&lt;/strong&gt; File contents are Base64-encoded and split into parts. Requests append ?h=&amp;lt;host&amp;gt;_B64_&amp;lt;label&amp;gt;_p&amp;lt;part&amp;gt;&amp;amp;t=f10, with the body F|&amp;lt;label&amp;gt;|&amp;lt;total-base64-character-count&amp;gt;|&amp;lt;chunk&amp;gt;.&lt;/li&gt;
 &lt;/ul&gt;
 
 
@@ -4003,7 +4139,7 @@ Johannes B. Ullrich, Ph.D. , Dean of Research, &lt;a href="https://sans.edu"&gt;
 &lt;p&gt;The post &lt;a href="https://www.techrepublic.com/article/news-claude-explore-shared-artifacts/"&gt;Claude Explore Lets Teams Find and Reuse Coworkers’ AI Tools&lt;/a&gt; appeared first on &lt;a href="https://www.techrepublic.com"&gt;TechRepublic&lt;/a&gt;.&lt;/p&gt;</description><guid isPermaLink="false">https://www.techrepublic.com/article/news-claude-explore-shared-artifacts/</guid><category>Artificial Intelligence</category><category>News</category><category>Tech Industry</category><category>AI governance</category><category>anthropic</category><category>claude</category><category>claude artifacts</category><category>claude explore</category><category>enterprise ai</category><category>productivity tools</category><category>workplace collaboration</category></item><item><title>This $15 Claude AI Course Is Built for Work, Not Just Prompts</title><link>https://www.techrepublic.com/article/claude-ai-professional-edegree/</link><description>&lt;p&gt;This eDegree covers Claude prompting, automation, integrations, and coding for practical business use.&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://www.techrepublic.com/article/claude-ai-professional-edegree/"&gt;This $15 Claude AI Course Is Built for Work, Not Just Prompts&lt;/a&gt; appeared first on &lt;a href="https://www.techrepublic.com"&gt;TechRepublic&lt;/a&gt;.&lt;/p&gt;</description><guid isPermaLink="false">https://www.techrepublic.com/?p=4361885</guid><category>Artificial Intelligence</category><category>TR Academy</category><category>ai</category><category>ai courses</category><category>automation</category><category>claude</category><category>coding</category><category>e-learning</category></item><item><title>Character.ai Wants to Sell Its Personal Data</title><link>https://www.schneier.com/blog/archives/2026/12/character-ai-wants-to-sell-its-personal-data.html</link><description>&lt;p&gt;The company Character.ai, now in bankruptcy proceedings, wants to &lt;a href="https://gizmodo.com/character-ai-wants-to-sell-millions-of-user-chats-to-the-highest-bidder-2000845664"&gt;sell&lt;/a&gt; millions of chat transcripts. A coalition of state attorneys general are suing to block the sale.&lt;/p&gt;
 &lt;p&gt;This is not the first time we&amp;#8217;ve seen data as a valuable asset in a bankruptcy proceeding.&lt;/p&gt;</description><content:encoded>&lt;p&gt;The company Character.ai, now in bankruptcy proceedings, wants to &lt;a href="https://gizmodo.com/character-ai-wants-to-sell-millions-of-user-chats-to-the-highest-bidder-2000845664"&gt;sell&lt;/a&gt; millions of chat transcripts. A coalition of state attorneys general are suing to block the sale.&lt;/p&gt;
-&lt;p&gt;This is not the first time we&amp;#8217;ve seen data as a valuable asset in a bankruptcy proceeding.&lt;/p&gt;</content:encoded><guid isPermaLink="false">https://www.schneier.com/?p=73063</guid><category>Uncategorized</category><category>AI</category><category>chatbots</category><category>privacy</category></item><item><title>ISC Stormcast For Thursday, December 10th, 2026 https://isc.sans.edu/podcastdetail/10212, (Thu, Dec 10th)</title><link>https://isc.sans.edu/diary/rss/33598</link><description>(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.</description><content:encoded>(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.</content:encoded><guid isPermaLink="false">https://isc.sans.edu/diary/rss/33598</guid></item><item><title>Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium</title><link>https://blog.cloudflare.com/1111-withdrawal-from-belgium/</link><description>On January 2, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the broader implications for the open Internet. We are making this announcement now to try to raise awareness of the issue and minimize disruption.</description><content:encoded>&lt;p&gt;On January 2, 2027, Cloudflare will stop offering its public DNS resolver &lt;a href="https://one.one.one.one/"&gt;&lt;span style="text-decoration: underline;"&gt;1.1.1.1&lt;/span&gt;&lt;/a&gt; in Belgium, as a result of a recent court order directed at online infringement. On that date, 1.1.1.1 will stop answering requests from clients with IP addresses geolocated to Belgium. That means that those organizations or individuals still relying on 1.1.1.1 in Belgium will find themselves unable to access websites or applications, without explanation. Because we know the importance of a functioning Internet, we are alerting the public now so that affected users can change their DNS resolvers and avoid interruption.&lt;/p&gt;&lt;p&gt;We do not take this step lightly, and we are genuinely sad for what it means for the Internet in Belgium and more broadly. In the long term, driving reliable, secure, and privacy-protecting DNS resolvers out of the market harms Internet users while doing nothing to meaningfully prevent online piracy. In the short term, shutting down a public DNS resolver in a country creates a real risk of significant disruptions.&lt;/p&gt;&lt;p&gt;But removing 1.1.1.1 from Belgium is our only viable option for avoiding substantial court-ordered penalties. The French-speaking Commercial Court of Brussels, at the request of rightsholders DAZN and The 12th Player, has directed Cloudflare, Google, and Cisco to block access to allegedly infringing websites through each company’s public DNS resolver, and imposed penalties of €100,000 per day of noncompliance. Just as Quad9 recently &lt;a href="https://blog.cloudflare.com/quad9-withdrawal-from-france#why-public-dns-resolvers-should-not-be-required-to-block"&gt;&lt;span style="text-decoration: underline;"&gt;exited France&lt;/span&gt;&lt;/a&gt;, we are forced to take the same step in Belgium because blocking websites through 1.1.1.1 would require fundamental changes to our service that are both unworkable and deeply problematic.&lt;/p&gt;&lt;p&gt;We have appealed the underlying court order in this case and will continue to fight against these sorts of blocking efforts. But we unfortunately do not expect to be able to avoid at least temporary removal of 1.1.1.1 from Belgium while we challenge the order.&lt;/p&gt;&lt;h2&gt;How we got here&lt;/h2&gt;&lt;p&gt;For several years now, rightsholders across Europe have sought blocking of infringing websites through public DNS resolvers. As a refresher, &lt;a href="https://blog.cloudflare.com/announcing-1111"&gt;&lt;span style="text-decoration: underline;"&gt;DNS resolvers&lt;/span&gt;&lt;/a&gt; are a fundamental and necessary component of the Internet infrastructure that translate domain names to IP addresses. Cloudflare — like Google, Cisco, Quad9, and others — offers a free global public DNS resolver designed for privacy, speed, and security.&lt;/p&gt;&lt;p&gt;Because of the nature of the service, trying to block websites through public DNS resolvers is &lt;a href="https://blog.cloudflare.com/quad9-withdrawal-from-france#why-public-dns-resolvers-should-not-be-required-to-block"&gt;&lt;span style="text-decoration: underline;"&gt;both ineffective and wildly disproportionate&lt;/span&gt;&lt;/a&gt;. While rightsholders have a legitimate interest in preventing online piracy, there are far &lt;a href="https://blog.cloudflare.com/h1-2025-transparency-report"&gt;&lt;span style="text-decoration: underline;"&gt;better ways&lt;/span&gt;&lt;/a&gt; to address the problem. The push to block through public resolvers accomplishes little to nothing in preventing piracy, does real damage to the Internet, and distracts from urgent cybersecurity issues that should be the focus of attention right now.   &lt;/p&gt;&lt;p&gt;Cloudflare has had success pushing back on DNS blocking requests in a number of cases: a German court &lt;a href="https://blog.cloudflare.com/latest-copyright-decision-in-germany-rejects-blocking-through-global-dns-resolvers"&gt;&lt;span style="text-decoration: underline;"&gt;rejected&lt;/span&gt;&lt;/a&gt; efforts to require DNS blocking; a Portuguese court dismissed a request on procedural grounds; and a French court held that Cloudflare had sufficiently complied with its order through means other than 1.1.1.1. But every new lawsuit asks a court that is unfamiliar with the underlying technology and considerations to decide the issue anew.&lt;/p&gt;&lt;p&gt;In Belgium, rightsholders DAZN and The 12th Player found a court willing to order blocking through public DNS resolvers and impose substantial penalties for noncompliance. This began in March 2025, when a court issued an &lt;em&gt;ex parte&lt;/em&gt; order without Cloudflare’s involvement, notifying us weeks later in April. For over a year, we’ve challenged the mandate, presenting expert reports and other evidence to support our position that we should not be required to rearchitect a public DNS resolver like 1.1.1.1 for content blocking. We also tried talking directly to the rightsholders to seek suspension of the penalties while this matter is litigated. While we initially kept the penalties at bay, fines are now set to begin accruing in January before our appeal of the order can be heard.&lt;/p&gt;&lt;p&gt;Facing €100,000 penalties per day of noncompliance, Cloudflare has no choice but to shut down 1.1.1.1 in Belgium. While withdrawing a global resolver from a country requires technical changes that are not simple, those changes are nowhere near as complex, onerous, or problematic as rearchitecting an unfiltered resolver to allow for country-specific blocks of lists of individual websites.&lt;/p&gt;&lt;h2&gt;What this means&lt;/h2&gt;&lt;p&gt;Starting on January 2, 2027, Cloudflare will take steps to stop serving 1.1.1.1 to users in Belgium. If a user with an IP address geolocated to Belgium attempts to use 1.1.1.1, Cloudflare will respond with a DNS error instead of a valid answer. Most users will never see that error; websites and apps will simply fail to load.&lt;/p&gt;&lt;p&gt;We are concerned that shutting down 1.1.1.1 in Belgium will cause &lt;a href="https://blog.cloudflare.com/quad9-withdrawal-from-france#forcing-public-dns-resolvers-out-of-markets-hurts-the-internet"&gt;&lt;span style="text-decoration: underline;"&gt;significant disruption&lt;/span&gt;&lt;/a&gt;. 1.1.1.1 is built to not know who its users are, so we have no way to notify them of this change directly. What we can see is which networks send queries to 1.1.1.1. That data shows 1.1.1.1 is used across Belgium: by home users on every major Internet provider, and on the networks of government bodies, hospitals, universities, rail and energy operators, banks, and EU institutions.&lt;/p&gt;&lt;p&gt;For any organization or individual still relying solely on 1.1.1.1 on January 2, websites and apps will stop loading, most likely without any explanation. While switching DNS resolvers should be relatively straightforward and quick in most cases, these organizations likely will not even know what the problem is at first.&lt;/p&gt;&lt;p&gt;Even more troubling, some devices can&amp;#x27;t easily be switched. Routers, thermostats, sensors, and similar equipment are sometimes shipped with a public DNS resolver like 1.1.1.1 hardcoded, and the owner may have no way to change it. In other cases, someone set the device up years ago and nobody remembers how. As &lt;a href="https://www.techtimes.com/articles/331478/20261125/quad9-quits-france-after-court-penalty-hard-wired-routers-now-get-refusals-not-websites.htm"&gt;&lt;span style="text-decoration: underline;"&gt;we saw&lt;/span&gt;&lt;/a&gt; when Quad9 pulled out of France, these devices simply stop resolving domain names, and it isn&amp;#x27;t obvious why. If the manufacturer doesn&amp;#x27;t offer an update, we&amp;#x27;re concerned some of them won&amp;#x27;t work again until they&amp;#x27;re replaced.&lt;/p&gt;&lt;h2&gt;Check whether you are affected&lt;/h2&gt;&lt;p&gt;If you are unsure whether you are using 1.1.1.1, open &lt;a href="https://one.one.one.one/help"&gt;&lt;span style="text-decoration: underline;"&gt;one.one.one.one/help&lt;/span&gt;&lt;/a&gt; on the device and network you want to check, and look at &amp;quot;Connected to 1.1.1.1&amp;quot;. If it answers “Yes”, your DNS queries currently go to 1.1.1.1. Even if you never set up 1.1.1.1 yourself, this can be true if your router, company network, or Internet provider forwards queries to us. If it answers “No”, your browser does not use 1.1.1.1, but it is still possible that other devices (routers, smart TVs, sensors, servers) may behave differently. Network administrators should check DNS forwarders, DHCP settings, and devices.&lt;/p&gt;&lt;p&gt;If you are in Belgium and your queries currently go through 1.1.1.1, unless you are an organization using Cloudflare’s Zero Trust service or you are connecting through Cloudflare’s WARP, you should take steps now to modify your DNS resolver in order to avoid interruptions on January 2. Because Cloudflare Zero Trust and WARP are distinct from our public DNS resolver, those services will not be affected by this change and will keep working.&lt;/p&gt;&lt;p&gt;It is important to note that 1.1.1.1 will stop working for any user with an IP address geolocated to Belgium, even if they are in fact outside of Belgium. Geolocation of IP addresses is not perfectly accurate, and 1.1.1.1 users in northern France or the southern Netherlands, for example, might see interruptions. This is another unfortunate consequence of a court-ordered action that is fundamentally inconsistent with how public DNS resolvers and the Internet function.&lt;/p&gt;&lt;h2&gt;What you can do&lt;/h2&gt;&lt;p&gt;Get the word out. If you’re aware of anyone in Belgium who may be using 1.1.1.1 as their resolver, share this blog post with them. The best way to mitigate short-term disruption from this action is to notify as many affected people as possible, so that they can prepare. With that in mind, in addition to this blog post, we have already contacted the Belgian cybersecurity authority, the Centre for Cybersecurity Belgium (CCB), so that they can help disseminate this information. We will also continue updating the public as this develops.&lt;/p&gt;&lt;p&gt;Longer term, this case illustrates the cost of pursuing content blocking across every layer of the Internet, regardless of the technical details. We urge policymakers and rightsholders to reconsider the approach to this issue and focus on collaborative efforts that are consistent with the architecture of the Internet.&lt;/p&gt;</content:encoded><guid isPermaLink="false">01M9E8ZHG901ABAC66BX8J1QTE</guid><category>1.1.1.1</category><category>DNS</category><category>Policy &amp; Legal</category><category>Privacy</category><category>Security</category></item><item><title>The Passport Data of World Leaders Was Exposed by Flaws in Border Systems</title><link>https://www.wired.com/story/passport-data-for-world-leaders-and-top-executives-exposed-by-flaws-in-6-countries-border-systems/</link><description>The vulnerabilities exposed highly sensitive data of millions of travelers, including government officials, top executives, and celebrities—and in some cases could have allowed attackers to alter information.</description><guid isPermaLink="false">6b1837cd7ef330d81ae2ef3b</guid><category>Security</category><category>Security / Privacy</category><category>Travel</category><category>privacy</category><category>data breach</category><category>data privacy</category><category>immigration</category><category>cybersecurity</category><category>security</category><category>hacking</category><category>OpenAI</category><category>Sam Altman</category><category>Bad Trip</category></item><item><title>NemesIIS, iis2bleed, and CVE-2026-105519: A Dual-Patch Remediation Guide for Microsoft IIS</title><link>https://blog.qualys.com/category/vulnerabilities-threat-research</link><description>Update, December 11, 2026: This post now covers two more flaws that affect the same IIS servers: CVE-2026-105519, which Microsoft patched out of band on December 10, and iis2bleed (CVE-2026-145705). If you patched on December 8 or 9, you still have at least one update to install. Executive Summary Two updates close three Microsoft IIS [&amp;#8230;]</description><content:encoded>&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Update, December 11, 2026:&lt;/strong&gt; This post now covers two more flaws that affect the same IIS servers: CVE-2026-105519, which Microsoft patched out of band on December 10, and iis2bleed (CVE-2026-145705). If you patched on December 8 or 9, you still have at least one update to install.&lt;/p&gt;
+&lt;p&gt;This is not the first time we&amp;#8217;ve seen data as a valuable asset in a bankruptcy proceeding.&lt;/p&gt;</content:encoded><guid isPermaLink="false">https://www.schneier.com/?p=73063</guid><category>Uncategorized</category><category>AI</category><category>chatbots</category><category>privacy</category></item><item><title>Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium</title><link>https://blog.cloudflare.com/1111-withdrawal-from-belgium/</link><description>On January 2, 2027, as a result of a recent court order, Cloudflare will stop offering its public DNS resolver 1.1.1.1 to users in Belgium. We have serious concerns about the impact this will have on Internet users in Belgium, and about the broader implications for the open Internet. We are making this announcement now to try to raise awareness of the issue and minimize disruption.</description><content:encoded>&lt;p&gt;On January 2, 2027, Cloudflare will stop offering its public DNS resolver &lt;a href="https://one.one.one.one/"&gt;&lt;span style="text-decoration: underline;"&gt;1.1.1.1&lt;/span&gt;&lt;/a&gt; in Belgium, as a result of a recent court order directed at online infringement. On that date, 1.1.1.1 will stop answering requests from clients with IP addresses geolocated to Belgium. That means that those organizations or individuals still relying on 1.1.1.1 in Belgium will find themselves unable to access websites or applications, without explanation. Because we know the importance of a functioning Internet, we are alerting the public now so that affected users can change their DNS resolvers and avoid interruption.&lt;/p&gt;&lt;p&gt;We do not take this step lightly, and we are genuinely sad for what it means for the Internet in Belgium and more broadly. In the long term, driving reliable, secure, and privacy-protecting DNS resolvers out of the market harms Internet users while doing nothing to meaningfully prevent online piracy. In the short term, shutting down a public DNS resolver in a country creates a real risk of significant disruptions.&lt;/p&gt;&lt;p&gt;But removing 1.1.1.1 from Belgium is our only viable option for avoiding substantial court-ordered penalties. The French-speaking Commercial Court of Brussels, at the request of rightsholders DAZN and The 12th Player, has directed Cloudflare, Google, and Cisco to block access to allegedly infringing websites through each company’s public DNS resolver, and imposed penalties of €100,000 per day of noncompliance. Just as Quad9 recently &lt;a href="https://blog.cloudflare.com/quad9-withdrawal-from-france#why-public-dns-resolvers-should-not-be-required-to-block"&gt;&lt;span style="text-decoration: underline;"&gt;exited France&lt;/span&gt;&lt;/a&gt;, we are forced to take the same step in Belgium because blocking websites through 1.1.1.1 would require fundamental changes to our service that are both unworkable and deeply problematic.&lt;/p&gt;&lt;p&gt;We have appealed the underlying court order in this case and will continue to fight against these sorts of blocking efforts. But we unfortunately do not expect to be able to avoid at least temporary removal of 1.1.1.1 from Belgium while we challenge the order.&lt;/p&gt;&lt;h2&gt;How we got here&lt;/h2&gt;&lt;p&gt;For several years now, rightsholders across Europe have sought blocking of infringing websites through public DNS resolvers. As a refresher, &lt;a href="https://blog.cloudflare.com/announcing-1111"&gt;&lt;span style="text-decoration: underline;"&gt;DNS resolvers&lt;/span&gt;&lt;/a&gt; are a fundamental and necessary component of the Internet infrastructure that translate domain names to IP addresses. Cloudflare — like Google, Cisco, Quad9, and others — offers a free global public DNS resolver designed for privacy, speed, and security.&lt;/p&gt;&lt;p&gt;Because of the nature of the service, trying to block websites through public DNS resolvers is &lt;a href="https://blog.cloudflare.com/quad9-withdrawal-from-france#why-public-dns-resolvers-should-not-be-required-to-block"&gt;&lt;span style="text-decoration: underline;"&gt;both ineffective and wildly disproportionate&lt;/span&gt;&lt;/a&gt;. While rightsholders have a legitimate interest in preventing online piracy, there are far &lt;a href="https://blog.cloudflare.com/h1-2025-transparency-report"&gt;&lt;span style="text-decoration: underline;"&gt;better ways&lt;/span&gt;&lt;/a&gt; to address the problem. The push to block through public resolvers accomplishes little to nothing in preventing piracy, does real damage to the Internet, and distracts from urgent cybersecurity issues that should be the focus of attention right now.   &lt;/p&gt;&lt;p&gt;Cloudflare has had success pushing back on DNS blocking requests in a number of cases: a German court &lt;a href="https://blog.cloudflare.com/latest-copyright-decision-in-germany-rejects-blocking-through-global-dns-resolvers"&gt;&lt;span style="text-decoration: underline;"&gt;rejected&lt;/span&gt;&lt;/a&gt; efforts to require DNS blocking; a Portuguese court dismissed a request on procedural grounds; and a French court held that Cloudflare had sufficiently complied with its order through means other than 1.1.1.1. But every new lawsuit asks a court that is unfamiliar with the underlying technology and considerations to decide the issue anew.&lt;/p&gt;&lt;p&gt;In Belgium, rightsholders DAZN and The 12th Player found a court willing to order blocking through public DNS resolvers and impose substantial penalties for noncompliance. This began in March 2025, when a court issued an &lt;em&gt;ex parte&lt;/em&gt; order without Cloudflare’s involvement, notifying us weeks later in April. For over a year, we’ve challenged the mandate, presenting expert reports and other evidence to support our position that we should not be required to rearchitect a public DNS resolver like 1.1.1.1 for content blocking. We also tried talking directly to the rightsholders to seek suspension of the penalties while this matter is litigated. While we initially kept the penalties at bay, fines are now set to begin accruing in January before our appeal of the order can be heard.&lt;/p&gt;&lt;p&gt;Facing €100,000 penalties per day of noncompliance, Cloudflare has no choice but to shut down 1.1.1.1 in Belgium. While withdrawing a global resolver from a country requires technical changes that are not simple, those changes are nowhere near as complex, onerous, or problematic as rearchitecting an unfiltered resolver to allow for country-specific blocks of lists of individual websites.&lt;/p&gt;&lt;h2&gt;What this means&lt;/h2&gt;&lt;p&gt;Starting on January 2, 2027, Cloudflare will take steps to stop serving 1.1.1.1 to users in Belgium. If a user with an IP address geolocated to Belgium attempts to use 1.1.1.1, Cloudflare will respond with a DNS error instead of a valid answer. Most users will never see that error; websites and apps will simply fail to load.&lt;/p&gt;&lt;p&gt;We are concerned that shutting down 1.1.1.1 in Belgium will cause &lt;a href="https://blog.cloudflare.com/quad9-withdrawal-from-france#forcing-public-dns-resolvers-out-of-markets-hurts-the-internet"&gt;&lt;span style="text-decoration: underline;"&gt;significant disruption&lt;/span&gt;&lt;/a&gt;. 1.1.1.1 is built to not know who its users are, so we have no way to notify them of this change directly. What we can see is which networks send queries to 1.1.1.1. That data shows 1.1.1.1 is used across Belgium: by home users on every major Internet provider, and on the networks of government bodies, hospitals, universities, rail and energy operators, banks, and EU institutions.&lt;/p&gt;&lt;p&gt;For any organization or individual still relying solely on 1.1.1.1 on January 2, websites and apps will stop loading, most likely without any explanation. While switching DNS resolvers should be relatively straightforward and quick in most cases, these organizations likely will not even know what the problem is at first.&lt;/p&gt;&lt;p&gt;Even more troubling, some devices can&amp;#x27;t easily be switched. Routers, thermostats, sensors, and similar equipment are sometimes shipped with a public DNS resolver like 1.1.1.1 hardcoded, and the owner may have no way to change it. In other cases, someone set the device up years ago and nobody remembers how. As &lt;a href="https://www.techtimes.com/articles/331478/20261125/quad9-quits-france-after-court-penalty-hard-wired-routers-now-get-refusals-not-websites.htm"&gt;&lt;span style="text-decoration: underline;"&gt;we saw&lt;/span&gt;&lt;/a&gt; when Quad9 pulled out of France, these devices simply stop resolving domain names, and it isn&amp;#x27;t obvious why. If the manufacturer doesn&amp;#x27;t offer an update, we&amp;#x27;re concerned some of them won&amp;#x27;t work again until they&amp;#x27;re replaced.&lt;/p&gt;&lt;h2&gt;Check whether you are affected&lt;/h2&gt;&lt;p&gt;If you are unsure whether you are using 1.1.1.1, open &lt;a href="https://one.one.one.one/help"&gt;&lt;span style="text-decoration: underline;"&gt;one.one.one.one/help&lt;/span&gt;&lt;/a&gt; on the device and network you want to check, and look at &amp;quot;Connected to 1.1.1.1&amp;quot;. If it answers “Yes”, your DNS queries currently go to 1.1.1.1. Even if you never set up 1.1.1.1 yourself, this can be true if your router, company network, or Internet provider forwards queries to us. If it answers “No”, your browser does not use 1.1.1.1, but it is still possible that other devices (routers, smart TVs, sensors, servers) may behave differently. Network administrators should check DNS forwarders, DHCP settings, and devices.&lt;/p&gt;&lt;p&gt;If you are in Belgium and your queries currently go through 1.1.1.1, unless you are an organization using Cloudflare’s Zero Trust service or you are connecting through Cloudflare’s WARP, you should take steps now to modify your DNS resolver in order to avoid interruptions on January 2. Because Cloudflare Zero Trust and WARP are distinct from our public DNS resolver, those services will not be affected by this change and will keep working.&lt;/p&gt;&lt;p&gt;It is important to note that 1.1.1.1 will stop working for any user with an IP address geolocated to Belgium, even if they are in fact outside of Belgium. Geolocation of IP addresses is not perfectly accurate, and 1.1.1.1 users in northern France or the southern Netherlands, for example, might see interruptions. This is another unfortunate consequence of a court-ordered action that is fundamentally inconsistent with how public DNS resolvers and the Internet function.&lt;/p&gt;&lt;h2&gt;What you can do&lt;/h2&gt;&lt;p&gt;Get the word out. If you’re aware of anyone in Belgium who may be using 1.1.1.1 as their resolver, share this blog post with them. The best way to mitigate short-term disruption from this action is to notify as many affected people as possible, so that they can prepare. With that in mind, in addition to this blog post, we have already contacted the Belgian cybersecurity authority, the Centre for Cybersecurity Belgium (CCB), so that they can help disseminate this information. We will also continue updating the public as this develops.&lt;/p&gt;&lt;p&gt;Longer term, this case illustrates the cost of pursuing content blocking across every layer of the Internet, regardless of the technical details. We urge policymakers and rightsholders to reconsider the approach to this issue and focus on collaborative efforts that are consistent with the architecture of the Internet.&lt;/p&gt;</content:encoded><guid isPermaLink="false">01M9E8ZHG901ABAC66BX8J1QTE</guid><category>1.1.1.1</category><category>DNS</category><category>Policy &amp; Legal</category><category>Privacy</category><category>Security</category></item><item><title>The Passport Data of World Leaders Was Exposed by Flaws in Border Systems</title><link>https://www.wired.com/story/passport-data-for-world-leaders-and-top-executives-exposed-by-flaws-in-6-countries-border-systems/</link><description>The vulnerabilities exposed highly sensitive data of millions of travelers, including government officials, top executives, and celebrities—and in some cases could have allowed attackers to alter information.</description><guid isPermaLink="false">6b1837cd7ef330d81ae2ef3b</guid><category>Security</category><category>Security / Privacy</category><category>Travel</category><category>privacy</category><category>data breach</category><category>data privacy</category><category>immigration</category><category>cybersecurity</category><category>security</category><category>hacking</category><category>OpenAI</category><category>Sam Altman</category><category>Bad Trip</category></item><item><title>NemesIIS, iis2bleed, and CVE-2026-105519: A Dual-Patch Remediation Guide for Microsoft IIS</title><link>https://blog.qualys.com/category/vulnerabilities-threat-research</link><description>Update, December 11, 2026: This post now covers two more flaws that affect the same IIS servers: CVE-2026-105519, which Microsoft patched out of band on December 10, and iis2bleed (CVE-2026-145705). If you patched on December 8 or 9, you still have at least one update to install. Executive Summary Two updates close three Microsoft IIS [&amp;#8230;]</description><content:encoded>&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Update, December 11, 2026:&lt;/strong&gt; This post now covers two more flaws that affect the same IIS servers: CVE-2026-105519, which Microsoft patched out of band on December 10, and iis2bleed (CVE-2026-145705). If you patched on December 8 or 9, you still have at least one update to install.&lt;/p&gt;
 
 
 
