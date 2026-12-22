@@ -1,5 +1,465 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>RedKey RSS Feed</title><link>https://redkey.tech/feed.xml</link><description>All The Cyber Things.</description><atom:link href="https://redkey.tech/feed.xml" rel="self"/><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Tue, 22 Dec 2026 04:59:16 +0000</lastBuildDate><item><title>ISC Stormcast For Tuesday, December 22nd, 2026 https://isc.sans.edu/podcastdetail/10228, (Tue, Dec 22nd)</title><link>https://isc.sans.edu/diary/rss/33646</link><description>(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.</description><content:encoded>(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.</content:encoded><guid isPermaLink="false">https://isc.sans.edu/diary/rss/33646</guid></item><item><title>Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX</title><link>https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/</link><description>&lt;p&gt;Learn how Microsoft Perception and Defender help you counter agentic attacks like ARTEX, from web app pen testing to automated incident remediation.&lt;/p&gt;
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>RedKey RSS Feed</title><link>https://redkey.tech/feed.xml</link><description>All The Cyber Things.</description><atom:link href="https://redkey.tech/feed.xml" rel="self"/><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><language>en</language><lastBuildDate>Tue, 22 Dec 2026 10:59:18 +0000</lastBuildDate><item><title>Australia’s Cyber Incidents: Lessons in Exposure Management and Risk Reduction</title><link>https://blog.qualys.com/category/qualys-insights</link><description>Executive Summary Between November 22 and December 11, 2026, reports of cyber incidents emerged across multiple Australian industries, including retail, hospitality, healthcare, financial services, logistics, technology, and government, highlighting the breadth of cyber exposure across sectors. Amid the wave, a critical Microsoft flaw caused the patch window to collapse. NemesIIS (CVE-2026-142748, CVSS 9.8) allows a [&amp;#8230;]</description><content:encoded>&lt;section style="background-color: #f7f8fb; padding: 16px 18px;"&gt;
+&lt;h3 style="color: #ed2e26;"&gt;Executive Summary&lt;/h3&gt;
+&lt;p&gt;Between November 22 and December 11, 2026, reports of cyber incidents emerged across multiple Australian industries, including retail, hospitality, healthcare, financial services, logistics, technology, and government, highlighting the breadth of cyber exposure across sectors. Amid the wave, a critical Microsoft flaw caused the patch window to collapse. &lt;a href="https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now"&gt;NemesIIS (CVE-2026-142748, CVSS 9.8)&lt;/a&gt; allows a single unauthenticated HTTP request to execute code on IIS servers hosting classic ASP.NET. Microsoft patched it on December 8. Attackers exploited it within a day, and &lt;a href="https://www.cyber.gov.au/alert/critical-vulnerability-in-microsoft-net-framework"&gt;ASD’s ACSC confirmed Australian victims&lt;/a&gt; on December 10.&lt;/p&gt;
+&lt;p&gt;This blog covers what happened, how to fix NemesIIS, and how to manage exposures quickly enough to keep up with the next wave.&lt;/p&gt;
+&lt;/section&gt;
+
+
+&lt;h2 class="wp-block-heading" id="australian-cyber-incidents-and-nemesiis-at-a-glance"&gt;&lt;br /&gt;Australian Cyber Incidents and NemesIIS: At a Glance&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The following figures highlight the scale of publicly disclosed cyber incidents across Australia, the extent of observed NemesIIS exploitation, the severity of the vulnerability, and the time between patch availability and observed exploitation.&lt;/p&gt;
+
+
+&lt;div class="wp-block-image"&gt;
+&lt;figure class="aligncenter size-large"&gt;&lt;a href="https://blog.qualys.com/wp-content/uploads/2026/12/hero-australia-december-2026-cyber-wave-4x3-1-scaled.png"&gt;&lt;img alt="" class="wp-image-45532" height="802" src="https://blog.qualys.com/wp-content/uploads/2026/12/hero-australia-december-2026-cyber-wave-4x3-1-1069x802.png" width="1069" /&gt;&lt;/a&gt;&lt;/figure&gt;
+&lt;/div&gt;
+
+
+&lt;div class="wp-block-spacer" style="height: 60px;"&gt;&lt;/div&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Metric&lt;/td&gt;&lt;td&gt;Figure&lt;/td&gt;&lt;td&gt;Source&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Australian organizations disclosing incidents, first ten days of December&lt;/td&gt;&lt;td&gt;25+&lt;/td&gt;&lt;td&gt;Public company disclosures and Australian media reports&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;NemesIIS (CVE-2026-142748) severity&lt;/td&gt;&lt;td&gt;CVSS 9.8&lt;/td&gt;&lt;td&gt;&lt;a href="https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now"&gt;Qualys Threat Research&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Servers hit by NemesIIS exploitation worldwide, Dec 10&lt;/td&gt;&lt;td&gt;3,247 across 2,945 organizations&lt;/td&gt;&lt;td&gt;&lt;a href="https://darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys"&gt;Dark Reading&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;ASD’s ACSC alerts on IIS flaws in two days&lt;/td&gt;&lt;td&gt;3&lt;/td&gt;&lt;td&gt;&lt;a href="https://itwire.com/business-it-news/security/three-strikes-for-iis-asds-acsc-issues-its-third-warning-in-two-days-as-more-microsoft-web-server-flaws-come-under-attack"&gt;iTWire&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For security teams, NemesIIS comes down to three questions: who is exposed, what to do, and how to detect it&lt;br /&gt;&lt;br /&gt;&lt;br /&gt;&lt;/p&gt;
+
+
+&lt;div class="wp-block-image"&gt;
+&lt;figure class="aligncenter size-large"&gt;&lt;a href="https://blog.qualys.com/wp-content/uploads/2026/12/nemesiis-at-a-glance-4x3-1-scaled.png"&gt;&lt;img alt="NemesIIS at a glance" class="wp-image-45533" height="802" src="https://blog.qualys.com/wp-content/uploads/2026/12/nemesiis-at-a-glance-4x3-1-1069x802.png" width="1069" /&gt;&lt;/a&gt;&lt;/figure&gt;
+&lt;/div&gt;
+
+
+&lt;h2 class="wp-block-heading" id="australian-cyber-incidents-what-public-disclosures-reveal"&gt;Australian Cyber Incidents: What Public Disclosures Reveal&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Publicly disclosed incidents during this period spanned multiple industries, with retail and hospitality taking the hardest hits. Between November 16 and December 13, 2026, we verified 16 incidents from public company disclosures and Australian media reports: nine in retail and hospitality, three across financial services, logistics, and technology, two in health and aged care, and two in government. Total disclosures in the period exceed 25; these counts cover only the incidents we could verify.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The chart below summarizes verified incidents by sector, along with the entry points that organizations have disclosed so far.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+&lt;div class="wp-block-image"&gt;
+&lt;figure class="aligncenter size-large"&gt;&lt;a href="https://blog.qualys.com/wp-content/uploads/2026/12/australia-december-2026-cyber-wave-by-sector-4x3-1-scaled.png"&gt;&lt;img alt="Disclosed incidents by sector" class="wp-image-45534" height="802" src="https://blog.qualys.com/wp-content/uploads/2026/12/australia-december-2026-cyber-wave-by-sector-4x3-1-1069x802.png" width="1069" /&gt;&lt;/a&gt;&lt;/figure&gt;
+&lt;/div&gt;
+
+
+&lt;h3 class="wp-block-heading"&gt;How Attackers Gained Initial Access&lt;/h3&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;Third-party providers:&lt;/strong&gt; Several organizations traced exposed customer data to suppliers and service providers.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Social engineering and phishing:&lt;/strong&gt; Staff were tricked into granting access. &lt;a href="https://cyber.gov.au/alert/australian-businesses-targeted-with-fake-it-support-calls"&gt;ASD’s ACSC also warned&lt;/a&gt; that fake IT support calls over Microsoft Teams have resulted in data theft in under ten minutes.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Exploited vulnerabilities:&lt;/strong&gt; In multiple cases, attackers gained access via customer-facing websites and systems.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;Tampered checkout pages:&lt;/strong&gt; At least one online retailer warned that card details entered at checkout over the past ten days may have been captured.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Sources: public company disclosures and Australian media reports, November 16 to December 13, 2026;&lt;/em&gt; &lt;a href="https://cyber.gov.au/alert/australian-businesses-targeted-with-fake-it-support-calls"&gt;&lt;em&gt;ASD’s ACSC&lt;/em&gt;&lt;/a&gt;&lt;em&gt;.&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="emerging-critical-vulnerabilities-and-exploitation-trends"&gt;Emerging Critical Vulnerabilities and Exploitation Trends&lt;/h2&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Understanding NemesIIS (CVE-2026-142748)&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"&gt;NemesIIS (CVE-2026-142748)&lt;/a&gt; is a critical code injection vulnerability (CVSS score: 9.8) in the ASP.NET runtime compilation pipeline of Microsoft .NET Framework. The vulnerability allows an unauthenticated attacker to remotely execute arbitrary code on a vulnerable IIS server through a specially crafted HTTP request. Searchlight Cyber and OpenAI reported the vulnerability to Microsoft on December 2, 2026. Microsoft released a security update on December 8 as part of its December 2026 Patch Tuesday release.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Understanding iis2bleed and CVE-2026-105519&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Alongside NemesIIS, two additional vulnerabilities affecting Microsoft IIS environments were disclosed in December 2026:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;strong&gt;iis2bleed (CVE-2026-145705, CVSS 7.5):&lt;/strong&gt; An out-of-bounds read in Windows HTTP.sys that can expose web.config contents, including ASP.NET machine keys, on servers with HTTP/2 or HTTP/3 enabled. No exploitation had been reported as of December 10.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;strong&gt;CVE-2026-105519 (CVSS 8.1):&lt;/strong&gt; An IIS path flaw that can bypass access restrictions on apps using ASP.NET Forms authentication. It is actively exploited, and Microsoft shipped an out-of-band fix on December 10.&lt;/li&gt;
+&lt;/ul&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Addressing NemesIIS requires the applicable .NET Framework security update, whereas iis2bleed and CVE-2026-105519 require the applicable Windows security updates.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Why NemesIIS Poses a Risk to Business-Critical Systems&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The impact of NemesIIS extends beyond traditional web applications. Enterprise services such as Microsoft Exchange Server, SharePoint Server, Windows Server Update Services (WSUS), and Remote Desktop Web Access (RD Web Access) may also be vulnerable if they rely on affected ASP.NET and .NET Framework deployments.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Observed post-exploitation activities include attempts to obtain ASP.NET machine keys, deploying web shells, and stealing credentials. These activities can enable persistent access and create opportunities for lateral movement.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Compromised machine keys can remain a security risk even after the underlying vulnerability has been patched. If a server was exposed before you applied the update, treat its machine keys as compromised: rotate them and investigate the server for web shells and other signs of persistence. The &lt;a href="https://blog.qualys.com/vulnerabilities-threat-research/2026/12/15/australia-december-2026-cyber-attacks-nemesiis-qualys#nemesiis-remediation-and-post-patch-actions"&gt;remediation and post-patch actions&lt;/a&gt; below explain how.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="assessing-your-exposure"&gt;Assessing Your Exposure&lt;/h2&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Component&lt;/td&gt;&lt;td&gt;Affected when&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Classic ASP.NET on .NET Framework 3.5 and 4.6.2 to 4.8.1&lt;/td&gt;&lt;td&gt;Hosted on IIS without the December 8 .NET update&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Windows Server 2016, 2019, 2022, and 2025&lt;/td&gt;&lt;td&gt;IIS with ASP.NET enabled and updates missing&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Windows Server 2012 and 2012 R2&lt;/td&gt;&lt;td&gt;Affected, with no fix listed&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Windows HTTP.sys&lt;/td&gt;&lt;td&gt;HTTP/2 or HTTP/3 enabled without the December Windows update&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;ASP.NET Core, .NET Core, .NET 5 and later&lt;/td&gt;&lt;td&gt;Not affected by NemesIIS&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Key Considerations&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The December 8, 2026, .NET Framework security update addresses NemesIIS but does not remediate CVE-2026-105519. Organizations must also apply the applicable out-of-band Windows security update released on December 10, 2026. &lt;a href="https://techcommunity.microsoft.com/blog/azurearcblog/end-of-lifecycle-for-windows-server-2012-and-2012-r2/4564611"&gt;Windows Server 2012 and 2012 R2 are no longer supported&lt;/a&gt; and do not receive security updates for NemesIIS. Organizations should isolate affected systems or decommission them.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="from-patch-availability-to-active-exploitation"&gt;From Patch Availability to Active Exploitation&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Microsoft released a security update for NemesIIS on December 8, 2026, six days after the vulnerability was privately reported. Exploitation was observed by December 9, just one day after the patch was released. CISA added the flaw to its Known Exploited Vulnerabilities catalog the same day, and ASD’s ACSC confirmed exploitation of Australian organizations on December 10.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;This compressed timeline underscores the need to quickly identify exposed assets, prioritize internet-facing systems, and accelerate remediation rather than relying solely on scheduled patch cycles.&lt;br /&gt;&lt;br /&gt;&lt;/p&gt;
+
+
+
+&lt;figure class="wp-block-image size-large"&gt;&lt;a href="https://blog.qualys.com/wp-content/uploads/2026/12/NemesIIS-patch-to-exploit-timeline.png"&gt;&lt;img alt="" class="wp-image-45543" height="526" src="https://blog.qualys.com/wp-content/uploads/2026/12/NemesIIS-patch-to-exploit-timeline-1070x526.png" width="1070" /&gt;&lt;/a&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="has-text-align-center has-small-font-size wp-block-paragraph"&gt;&lt;em&gt;Sources:&lt;/em&gt; &lt;a href="https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now"&gt;&lt;em&gt;Qualys Threat Research&lt;/em&gt;&lt;/a&gt;&lt;em&gt;,&lt;/em&gt; &lt;a href="https://darkreading.com/vulnerabilities-threats/critical-microsoft-nemesiis-flaw-active-exploitation"&gt;&lt;em&gt;Dark Reading&lt;/em&gt;&lt;/a&gt;&lt;em&gt;,&lt;/em&gt; &lt;a href="https://bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks"&gt;&lt;em&gt;BleepingComputer&lt;/em&gt;&lt;/a&gt;&lt;em&gt;,&lt;/em&gt; &lt;a href="https://itwire.com/business-it-news/security/asds-acsc-the-patch-now-people-has-issued-a-new-statement-as-hackers-hit-australian-net-servers"&gt;&lt;em&gt;iTWire&lt;/em&gt;&lt;/a&gt;&lt;em&gt;.&lt;/em&gt;&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="nemesiis-remediation-and-post-patch-actions"&gt;NemesIIS: Remediation and Post-Patch Actions&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Applying the security update addresses the vulnerability but does not remediate an existing compromise. Observed post-exploitation activities include attempts to obtain ASP.NET machine keys, which the security update does not automatically replace.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Organizations should therefore adopt a comprehensive remediation approach that includes deploying patches, rotating keys, investigating for evidence of compromise, and isolating systems that cannot be patched.&lt;/p&gt;
+
+
+&lt;div class="wp-block-image"&gt;
+&lt;figure class="aligncenter size-large"&gt;&lt;img alt="" class="wp-image-45541" height="802" src="https://blog.qualys.com/wp-content/uploads/2026/12/nemesiis-patching-is-not-the-finish-line-4x3-2-1069x802.png" width="1069" /&gt;&lt;/figure&gt;
+&lt;/div&gt;
+
+
+&lt;div class="wp-block-spacer" style="height: 49px;"&gt;&lt;/div&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The following steps outline the recommended remediation and post-patch actions.&lt;/p&gt;
+
+
+
+&lt;ol class="wp-block-list"&gt;
+&lt;li&gt;Identify every affected server, including hosts with the IIS role enabled but no hosted sites.&lt;/li&gt;
+
+
+
+&lt;li&gt;Preserve evidence, such as IIS logs and w3wp.exe activity, before restarting.&lt;/li&gt;
+
+
+
+&lt;li&gt;Apply both layers of updates: the .NET Framework update and the Windows cumulative and out-of-band updates and then restart.&lt;/li&gt;
+
+
+
+&lt;li&gt;After patching, rotate ASP.NET machine keys on every server that was exposed before the update; in a web farm, rotate them on all nodes at once.&lt;/li&gt;
+
+
+
+&lt;li&gt;Look for new .aspx files in web roots, machineKey searches, and unexpected outbound connections from w3wp.exe.&lt;/li&gt;
+
+
+
+&lt;li&gt;Contain systems that can’t be patched: isolate them, restrict access to known IP ranges, or disable classic ASP.NET.&lt;/li&gt;
+&lt;/ol&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;Sources:&lt;/em&gt; &lt;a href="https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now"&gt;&lt;em&gt;Qualys Threat Research&lt;/em&gt;&lt;/a&gt;&lt;em&gt;,&lt;/em&gt; &lt;a href="https://darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys"&gt;&lt;em&gt;Dark Reading&lt;/em&gt;&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="from-exposure-management-to-continuous-risk-reduction"&gt;From Exposure Management to Continuous Risk Reduction&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The rapid exploitation of NemesIIS highlights the importance of connecting asset discovery, vulnerability assessment, exploitability validation, risk prioritization, remediation, and continuous monitoring. Fragmented workflows and disconnected data sources can introduce delays between the identification of exposures and the action taken to reduce risk.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The diagram below shows how these six stages work as one continuous risk operation: each stage feeds the next, and new assets and new CVEs flow straight back into discovery.&lt;/p&gt;
+
+
+&lt;div class="wp-block-image"&gt;
+&lt;figure class="aligncenter size-large"&gt;&lt;a href="https://blog.qualys.com/wp-content/uploads/2026/12/continuous-risk-operations-4x3-1-scaled.png"&gt;&lt;img alt="" class="wp-image-45542" height="802" src="https://blog.qualys.com/wp-content/uploads/2026/12/continuous-risk-operations-4x3-1-1069x802.png" width="1069" /&gt;&lt;/a&gt;&lt;/figure&gt;
+&lt;/div&gt;
+
+
+&lt;div class="wp-block-spacer" style="height: 50px;"&gt;&lt;/div&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;Stage&lt;/td&gt;&lt;td&gt;The question it answers&lt;/td&gt;&lt;td&gt;Qualys capability&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Discover&lt;/td&gt;&lt;td&gt;What do we run, and what faces the internet?&lt;/td&gt;&lt;td&gt;&lt;a href="https://www.qualys.com/apps/cybersecurity-asset-management"&gt;CSAM, EASM&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Assess&lt;/td&gt;&lt;td&gt;Where are the flaws, on hosts and in web apps?&lt;/td&gt;&lt;td&gt;&lt;a href="https://www.qualys.com/apps/vulnerability-management-detection-response"&gt;VMDR&lt;/a&gt;, &lt;a href="https://www.qualys.com/apps/totalappsec"&gt;TotalAppSec&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Validate&lt;/td&gt;&lt;td&gt;Can an attacker actually exploit it here?&lt;/td&gt;&lt;td&gt;&lt;a href="https://www.qualys.com/apps/truconfirm"&gt;TruConfirm&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Prioritize&lt;/td&gt;&lt;td&gt;What do we fix first?&lt;/td&gt;&lt;td&gt;&lt;a href="https://www.qualys.com/etm"&gt;ETM&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Remediate&lt;/td&gt;&lt;td&gt;How do we close it, or contain it if we can’t patch?&lt;/td&gt;&lt;td&gt;&lt;a href="https://www.qualys.com/trurisk-eliminate/"&gt;TruRisk Eliminate&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Monitor&lt;/td&gt;&lt;td&gt;Is anyone already inside, through a server or an identity?&lt;/td&gt;&lt;td&gt;&lt;a href="https://www.qualys.com/apps/endpoint-detection-response"&gt;EDR&lt;/a&gt;, &lt;a href="https://www.qualys.com/apps/file-integrity-monitoring"&gt;FIM&lt;/a&gt;, &lt;a href="https://www.qualys.com/apps/etm-identity"&gt;ETM Identity&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The Qualys Enterprise TruRisk Platform enables continuous risk operations through unified asset and exposure visibility, a consistent risk scoring model, and integrated remediation capabilities. Qualys made NemesIIS detections available to customers on December 9, 2026, the same day active exploitation was confirmed.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="detection-qids"&gt;Detection QIDs&lt;/h2&gt;
+
+
+
+&lt;figure class="wp-block-table"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;QID&lt;/td&gt;&lt;td&gt;Title&lt;/td&gt;&lt;td&gt;CVE&lt;/td&gt;&lt;td&gt;Product&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;92532&lt;/td&gt;&lt;td&gt;Microsoft .NET Framework Update for December 2026 (NemesIIS)&lt;/td&gt;&lt;td&gt;CVE-2026-142748&lt;/td&gt;&lt;td&gt;&lt;a href="https://www.qualys.com/apps/vulnerability-management-detection-response"&gt;VMDR&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;92535&lt;/td&gt;&lt;td&gt;Microsoft Internet Information Services Remote Code Execution Vulnerability (OOB)&lt;/td&gt;&lt;td&gt;CVE-2026-105519&lt;/td&gt;&lt;td&gt;&lt;a href="https://www.qualys.com/apps/vulnerability-management-detection-response"&gt;VMDR&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;533834&lt;/td&gt;&lt;td&gt;Microsoft .NET Framework Remote Code Execution Vulnerability (NemesIIS)&lt;/td&gt;&lt;td&gt;CVE-2026-142748&lt;/td&gt;&lt;td&gt;&lt;a href="https://www.qualys.com/apps/totalappsec"&gt;TotalAppSec&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;For patch KBs and QQL queries, see the &lt;a href="https://blog.qualys.com/vulnerabilities-threat-research/2026/12/09/nemesiis-cve-2026-142748-find-and-fix-exploited-asp-net-servers-now"&gt;Qualys TRU NemesIIS remediation guide&lt;/a&gt;.&lt;/p&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="your-72-hour-action-plan-for-security-teams"&gt;Your 72-Hour Action Plan for Security Teams&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Use this three-phase plan to move from detection to containment, remediation, and hardening within 72 hours.&lt;/p&gt;
+
+
+&lt;div class="wp-block-image"&gt;
+&lt;figure class="aligncenter size-large"&gt;&lt;a href="https://blog.qualys.com/wp-content/uploads/2026/12/72-hour-action-plan-nemesiis-4x3-1-scaled.png"&gt;&lt;img alt="" class="wp-image-45540" height="802" src="https://blog.qualys.com/wp-content/uploads/2026/12/72-hour-action-plan-nemesiis-4x3-1-1069x802.png" width="1069" /&gt;&lt;/a&gt;&lt;/figure&gt;
+&lt;/div&gt;
+
+
+&lt;h2 class="wp-block-heading" id="closing-the-gap-between-exposure-and-risk-reduction"&gt;Closing the Gap Between Exposure and Risk Reduction&lt;/h2&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;The cyber incidents reported across Australia between November 16 and December 13, 2026, highlight the many sources of enterprise cyber risk, from vulnerable infrastructure and third-party dependencies to social engineering.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Although exposure management cannot prevent every cyberattack, it can help organizations identify and reduce exposures attackers could exploit.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Security teams should prioritize continuous asset visibility, validate exploitability where possible, address business-critical exposures, and verify that remediation is effective. When immediate patching isn’t feasible, appropriate compensating controls can help reduce risk.&lt;/p&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Moving from periodic assessments to continuous risk operations can help organizations respond to emerging threats and close the gap between identifying exposures and reducing risk.&lt;br /&gt;&lt;br /&gt;&lt;/p&gt;
+
+
+
+&lt;p class="has-medium-font-size wp-block-paragraph"&gt;&lt;a id="_msocom_1"&gt;&lt;/a&gt;&lt;/p&gt;
+
+
+
+&lt;hr class="wp-block-separator has-alpha-channel-opacity" /&gt;
+
+
+
+&lt;p class="has-text-align-center wp-block-paragraph"&gt;&lt;strong&gt;The next wave won’t wait for your patch cycle. Accelerate risk reduction with Qualys Enterprise TruRisk Management and see every asset, exposure, and fix in one view &lt;/strong&gt;&lt;/p&gt;
+
+
+
+&lt;div class="wp-block-button is-style-fill" style="margin: 0 auto 1em; text-align: center;"&gt;&lt;a class="wp-block-button__link has-white-color has-text-color has-background" href="https://www.qualys.com/demo/enterprise-trurisk-management" style="background-color: #ed2e26;"&gt;Schedule a Demo&lt;/a&gt;&lt;/div&gt;
+
+
+
+&lt;hr class="wp-block-separator has-alpha-channel-opacity" /&gt;
+
+
+
+&lt;h2 class="wp-block-heading" id="frequently-asked-questions-faqs"&gt;Frequently Asked Questions (FAQs)&lt;/h2&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Which industries were affected by Australia’s November–December 2026 cyber incidents?&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Publicly disclosed cyber incidents from November 16 to December 13, 2026, affected multiple industries, including retail, hospitality, healthcare, aged care, financial services, logistics, technology, and government.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;What is NemesIIS (CVE-2026-142748)?&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;CVE-2026-142748, nicknamed NemesIIS, is a critical (CVSS 9.8) code injection vulnerability in Microsoft .NET Framework. Microsoft released a security update on December 8, 2026, and active exploitation was confirmed on December 9, 2026.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Was NemesIIS linked to the reported Australian cyber incidents?&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;&lt;a href="https://www.cyber.gov.au/alert/critical-vulnerability-in-microsoft-net-framework"&gt;ASD’s ACSC&lt;/a&gt; confirmed active exploitation of NemesIIS against Australian organizations. However, the public disclosures reviewed for this blog do not establish a direct connection between the vulnerability and the specific incidents discussed.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;Does patching NemesIIS remove an existing compromise?&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;No. Applying the security update addresses the vulnerability but does not eliminate an existing compromise or invalidate compromised ASP.NET machine keys. Organizations should rotate affected machine keys and investigate vulnerable systems for evidence of compromise.&lt;/p&gt;
+
+
+
+&lt;h3 class="wp-block-heading"&gt;How does Qualys help detect and assess NemesIIS exposure?&lt;/h3&gt;
+
+
+
+&lt;p class="wp-block-paragraph"&gt;Qualys provides complementary assessment and validation capabilities:&lt;/p&gt;
+
+
+
+&lt;ul class="wp-block-list"&gt;
+&lt;li&gt;&lt;a href="https://www.qualys.com/apps/vulnerability-management-detection-response"&gt;Qualys VMDR&lt;/a&gt;: Detects the missing .NET Framework security update through QID 92532.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;a href="https://www.qualys.com/apps/totalappsec"&gt;Qualys TotalAppSec&lt;/a&gt;: Identifies vulnerable ASP.NET web applications through application-layer testing using QID 533834.&lt;/li&gt;
+
+
+
+&lt;li&gt;&lt;a href="https://www.qualys.com/apps/truconfirm"&gt;Qualys TruConfirm&lt;/a&gt;: Validates the exploitability of NemesIIS on eligible systems, helping security teams prioritize remediation.&lt;/li&gt;
+&lt;/ul&gt;</content:encoded><guid isPermaLink="false">https://blog.qualys.com/?p=45530</guid><category>Qualys Insights</category><category>ASD ACSC</category><category>ASP.NET</category><category>Australia Cyber Incidents</category><category>CVE-2026-105519</category><category>CVE-2026-142748</category><category>iis2bleed</category><category>Microsoft IIS</category><category>NemesIIS</category><category>patch management</category></item><item><title>Apple patches MobileBackup zero-day flaw exploited in attacks</title><link>https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/</link><description>Apple has released security updates to fix a high-severity zero-day flaw exploited in "extremely sophisticated" targeted attacks against iOS devices. [...]</description><guid isPermaLink="false">https://www.bleepingcomputer.com/news/security/apple-patches-mobilebackup-zero-day-flaw-exploited-in-attacks/</guid><category>Security</category></item><item><title>US charges ShinyHunters members of operating BreachForums hacker forum</title><link>https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/</link><description>The US Department of Justice announced charges against two French nationals for their involvement in the ShinyHunters extortion group and for operating the BreachForums cybercrime forum. [...]</description><guid isPermaLink="false">https://www.bleepingcomputer.com/news/security/us-charges-shinyhunters-members-over-breachforums-operation/</guid><category>Security</category></item><item><title>1.1.1.1 Leaves Belgium: What About Your IoT Devices&amp;#x3f;, (Tue, Dec 22nd)</title><link>https://isc.sans.edu/diary/rss/33648</link><description>&lt;p&gt;Being based in Belgium, I&amp;&amp;#x23&amp;#x3b;x26&amp;#x3b;&amp;#x23&amp;#x3b;39&amp;#x3b;m directly affected by the latest "belgian joke": Merely blocking a critical internet resource. From January 9, 2027, Cloudflare&amp;#x27s public resolver (1.1.1.1) will stop giving valid answers to Belgian IP addresses&amp;#x5b;&lt;a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/"&gt;1&lt;/a&gt;&amp;#x5d;. The cutoff was first announced for January 2, then postponed by one week to give users (and sysadmins) more time to prepare, due to the Christmas break that started in Belgium. Many articles still mention the old date. On a laptop, changing the DNS server takes ten seconds. On a thermostat, it may be impossible. I live in Belgium, so I had a look at my own network and found two IoT devices that rely on 1.1.1.1.&lt;/p&gt;&amp;#xd;</description><content:encoded>&lt;p&gt;Being based in Belgium, I'm directly affected by the latest&amp;nbsp;&amp;quot;belgian joke&amp;quot;:&amp;nbsp;Merely blocking a critical internet resource. From January 9, 2027, Cloudflare&amp;rsquo;s public resolver (1.1.1.1) will stop giving valid answers to Belgian IP addresses[&lt;a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/"&gt;1&lt;/a&gt;]. The cutoff was first announced for January 2, then postponed by one week to give users (and sysadmins) more time to prepare, due to the Christmas break that started in Belgium.&amp;nbsp;Many articles still mention the old date. On a laptop, changing the DNS server takes ten seconds. On a thermostat, it may be impossible. I live in Belgium, so I had a look at my own network and found two IoT devices that rely on 1.1.1.1.&lt;/p&gt;
+
+&lt;p&gt;But why such a decision to block well-known public resolvers? (Cisco OpenDNS already stopped since December, 17th 2026[&lt;a href="https://community.cisco.com/t5/security-knowledge-base/opendns-service-unavailable-to-users-in-belgium/ta-p/5590519"&gt;2&lt;/a&gt;]). The French-speaking Commercial Court of Brussels ordered Cloudflare, Google and Cisco to block illegal sports streaming sites on their public resolvers. The complainants are DAZN and The 12th Player, and the penalty goes up to &amp;euro;100,000 per day. Note that the third-main player, Google, remains available[&lt;a href="https://belgashare.be/newsrooms/70/press-releases/39794/google-also-appeals-problematic-dns-blocking-ruling/"&gt;3&lt;/a&gt;].&lt;/p&gt;
+
+&lt;p&gt;All three have appealed. I won&amp;rsquo;t debate the ruling here just one remark: The &amp;quot;problem&amp;quot; of illegal streaming&amp;nbsp;won't be solved, that's the human behavior to find alternatives...&lt;/p&gt;
+
+&lt;p&gt;&lt;img alt="" src="https://isc.sans.edu/diaryimages/images/isc-20261222-1.jpeg" style="width: 457px; height: 385px;" /&gt;&lt;/p&gt;
+
+&lt;p&gt;Let&amp;rsquo;s focus on the operational impact, which is not small: DNS Belgium estimates that about 9.4% of Belgian Internet users[&lt;a href="https://itdaily.be/blogs/netwerk/cloudflare-opendns-belgie-dns/"&gt;4&lt;/a&gt;] rely on Cloudflare&amp;rsquo;s resolver. Only the public resolver is affected; WARP and Zero Trust keep working.&lt;/p&gt;
+
+&lt;p&gt;When I heard the news, I immediately checked my firewall logs, and... surprisingly I saw lot of traffic going to 1.1.1.1:&lt;/p&gt;
+
+&lt;p&gt;&lt;img alt="" src="https://isc.sans.edu/diaryimages/images/isc-20261222-2.png" style="width: 1000px; height: 451px;" /&gt;&lt;/p&gt;
+
+&lt;p&gt;My network restrict access to DNS resolvers but IoT devices, connected on a dedicated VLAN, have more freedom and may access a classic list of public resolvers (mainly the ones mentioned above). It's a pain to manage case by case the traffic to allow for such devices.&amp;nbsp;&lt;/p&gt;
+
+&lt;p&gt;I detected two important devices: The first one is a connected light system, the second one is a home battery. I won&amp;rsquo;t disclose the brands, but support has been contacted. The good news, I received some feedback! The battery manufacturer replied that they configure a second DNS resolver and it &lt;strong&gt;should&lt;/strong&gt; not affect the battery operations. I asked what was the second resolver, no news... I just cross my fingers that it's not OpenDNS! In the second case, I received the following feedback:&lt;/p&gt;
+
+&lt;p&gt;&amp;quot;&lt;cite&gt;I've heard back from the team, and I can confirm that our controllers are configured to use the router's DNS server rather than a specific DNS resolver directly. This means that the Cloudflare DNS requests you're seeing are most likely coming from your router, which is forwarding DNS requests to Cloudflare.&lt;/cite&gt;&amp;quot;&lt;/p&gt;
+
+&lt;p&gt;The problem is that my DHCP server does &lt;strong&gt;NOT&lt;/strong&gt; provide 1.1.1.1 as a resolver! And, if it was the case, ALL my IoT devices should revolve through 1.1.1.1!&lt;/p&gt;
+
+&lt;p&gt;The potential impact is not the same. A light that loses its cloud connection is annoying. A home battery is part of the electrical installation: if it depends on the cloud, losing DNS could affect monitoring, remote control, smart charging or firmware updates. It&amp;rsquo;s worth asking your vendor what still works when the device can&amp;rsquo;t resolve any name.&lt;/p&gt;
+
+&lt;p&gt;What could go wrong?&lt;/p&gt;
+
+&lt;ul&gt;
+	&lt;li&gt;The device ignores your settings: When the resolver is hardcoded in the firmware, changing the DHCP option has no effect. Cloudflare itself warns that some of these devices may have to be replaced.&lt;/li&gt;
+	&lt;li&gt;The fix can&amp;rsquo;t be delivered: A vendor can publish a new firmware with another resolver, but the device must first resolve the name of the update server. If 1.1.1.1 is its only resolver, it can&amp;rsquo;t. It will also miss all future security patches. A device that still &amp;ldquo;works&amp;rdquo; locally but never gets updated again is, for me, the worst scenario.&lt;/li&gt;
+	&lt;li&gt;An error is not a timeout: Cloudflare will return a DNS error, not drop the packets. Many clients try the next resolver after a timeout, but what they do with an error depends on the implementation. Some will fail over, others will accept the error as the final answer, and others will retry in a loop and flood your logs.&lt;/li&gt;
+	&lt;li&gt;&amp;quot;Monitoring may lie&amp;quot;:&amp;nbsp;1.1.1.1 is also a popular target for &amp;ldquo;is the Internet up?&amp;rdquo; checks. If the address still replies to a ping while DNS fails, your dashboard remains green. The opposite is also possible: a device that tests its connectivity with a DNS query may decide that it is offline, and reboot or switch to its backup link.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;p&gt;Remember that &amp;quot;geolocation is not a border&amp;quot;! The decision is based on the source IP address. Cloudflare expects side effects in the north of France and the south of the Netherlands. Think also about VPN exit nodes, satellite or mobile connections, and remote sites behind a central Internet breakout. A device may be affected outside Belgium, or work perfectly inside.&lt;/p&gt;
+
+&lt;p&gt;Starting from January, 9th, people who lose their Internet connection will search for a quick fix and type the first IP address they find. Whoever operates your resolver sees your queries and controls the answers. We may expect rogue resolvers and fake &amp;ldquo;DNS fix&amp;rdquo; tools to take advantage of this, with a bit of social engineering.&lt;/p&gt;
+
+&lt;p&gt;Are you affected? Capture on the internal interface of your firewall, before NAT, to see the real source addresses:&lt;/p&gt;
+
+&lt;pre style="background: rgb(238, 238, 238); border: 1px solid rgb(204, 204, 204); padding: 5px 10px;"&gt;
+tcpdump -nn -i &amp;lt;lan-interface&amp;gt; 'host 1.1.1.1 or host 1.0.0.1 or host 2606:4700:4700::1111 or host 2606:4700:4700::1001'&lt;/pre&gt;
+
+&lt;p&gt;Let it run for at least 24 hours, because some devices only wake up once a day, and reboot your IoT devices during the capture. Don&amp;rsquo;t filter on port 53 only: DNS over TLS uses TCP/853 and DNS over HTTPS uses TCP/443. If you keep firewall or Zeek logs, search them for the same addresses. DoH clients may connect to other Cloudflare addresses, so also look for cloudflare-dns.com and one.one.one.one in DNS queries and TLS SNI.&lt;/p&gt;
+
+&lt;p&gt;Finally, review the forwarders of your own resolvers (BIND, Unbound, dnsmasq, Pi-hole, Active Directory). One forgotten forwarder can affect a complete network.&lt;/p&gt;
+
+&lt;p&gt;If you see some Cloudflare traffic, how to test what will happen in January? Don&amp;rsquo;t just block 1.1.1.1 on the firewall. Redirect the device to a test resolver that refuses everything. By example, if you use Unbound:&lt;/p&gt;
+
+&lt;pre style="background: rgb(238, 238, 238); border: 1px solid rgb(204, 204, 204); padding: 5px 10px;"&gt;
+server:
+    interface: 192.168.1.2
+    access-control: 192.168.0.0/16 allow
+    local-zone: &amp;quot;.&amp;quot; always_refuse&lt;/pre&gt;
+
+&lt;p&gt;How to mitigate? NAT is a win!&lt;/p&gt;
+
+&lt;ul&gt;
+	&lt;li&gt;If the DNS server can be changed, change it.&lt;/li&gt;
+	&lt;li&gt;If not, and if the device uses plain DNS, intercept the traffic and redirect it to your own resolver. With nftables:&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;pre style="background: rgb(238, 238, 238); border: 1px solid rgb(204, 204, 204); padding: 5px 10px;"&gt;
+nft add table ip iotdns
+nft 'add chain ip iotdns prerouting { type nat hook prerouting priority dstnat; }'
+nft 'add rule ip iotdns prerouting iifname &amp;quot;ens19&amp;quot; ip daddr { 1.1.1.1, 1.0.0.1 } meta l4proto { tcp, udp } th dport 53 dnat to 192.168.1.2'&lt;/pre&gt;
+
+&lt;p&gt;The device still believes that it talks to 1.1.1.1 but the resolver must be in another subnet than the device. Otherwise, you also need source NAT, or the replies will bypass the firewall. This trick covers only IPv4 and does not fix DoH!&lt;/p&gt;
+
+&lt;p&gt;Today it&amp;rsquo;s Belgium and 1.1.1.1 but whose turn is it tomorrow?&amp;nbsp;A&amp;nbsp;public resolver is a third-party dependency, and it can disappear from a country within a few weeks. This remembers me the good old book written by another Belgian guy[&lt;a href="https://orlybooks.com/books/everything-is-a-fscking-dns-problem"&gt;5&lt;/a&gt;]: &amp;quot;&lt;em&gt;Everything is a Fscking DNS Problem&lt;/em&gt;&amp;quot;.&lt;/p&gt;
+
+&lt;p&gt;To wrap-up this diary, I would like to thanks&amp;nbsp;Dr. Johannes Ullrich. As you probably already read, Dr J will step down as Director of the Internet Storm Center in a few days. I'll always remember the good old times when I was visiting dshield.org everyday to see the new &amp;quot;attacks&amp;quot; and was&amp;nbsp;thinking &amp;quot;&lt;em&gt;It should be so cool to be part of this!&lt;/em&gt;&amp;quot;&lt;/p&gt;
+
+&lt;p&gt;&lt;img alt="" src="https://isc.sans.edu/diaryimages/images/isc-20261222-3.png" style="width: 850px; height: 526px;" /&gt;&lt;/p&gt;
+
+&lt;p&gt;Thanks to Dr J, I was so happy to join the ISC in 2015, then to become a SANS Instructor. This gave me opportunities to meet in real life across the world and always enjoy good times! Interesting discussions, crazy ideas, ...&lt;/p&gt;
+
+&lt;p&gt;Thank you for all, Dr J and ready to meet again at Fogo in DC! ;-)&lt;/p&gt;
+
+&lt;p&gt;[1] &lt;a href="https://blog.cloudflare.com/1111-withdrawal-from-belgium/"&gt;https://blog.cloudflare.com/1111-withdrawal-from-belgium/&lt;/a&gt;&lt;br /&gt;
+[2]&amp;nbsp;&lt;a href="https://community.cisco.com/t5/security-knowledge-base/opendns-service-unavailable-to-users-in-belgium/ta-p/5590519"&gt;https://community.cisco.com/t5/security-knowledge-base/opendns-service-unavailable-to-users-in-belgium/ta-p/5590519&lt;/a&gt;&lt;br /&gt;
+[3]&amp;nbsp;&lt;a href="https://belgashare.be/newsrooms/70/press-releases/39794/google-also-appeals-problematic-dns-blocking-ruling/"&gt;https://belgashare.be/newsrooms/70/press-releases/39794/google-also-appeals-problematic-dns-blocking-ruling/&lt;/a&gt;&lt;br /&gt;
+[4]&amp;nbsp;&lt;a href="https://itdaily.be/blogs/netwerk/cloudflare-opendns-belgie-dns/"&gt;https://itdaily.be/blogs/netwerk/cloudflare-opendns-belgie-dns/&lt;/a&gt;&lt;br /&gt;
+[5]&amp;nbsp;&lt;a href="https://orlybooks.com/books/everything-is-a-fscking-dns-problem"&gt;https://orlybooks.com/books/everything-is-a-fscking-dns-problem&lt;/a&gt;&lt;/p&gt;
+
+&lt;p&gt;Xavier Mertens (@xme)&lt;br /&gt;
+Senior ISC Handler | SANS Principal Instructor | Freelance Consultant&lt;br /&gt;
+&lt;a href="https://xameco.be"&gt;Xameco&lt;/a&gt; | &lt;a href="https://xameco.be/pgpkey.txt"&gt;PGP Key&lt;/a&gt;&lt;/p&gt;
+
+ 
+ (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.</content:encoded><guid isPermaLink="false">https://isc.sans.edu/diary/rss/33648</guid></item><item><title>ISC Stormcast For Tuesday, December 22nd, 2026 https://isc.sans.edu/podcastdetail/10228, (Tue, Dec 22nd)</title><link>https://isc.sans.edu/diary/rss/33646</link><description>(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.</description><content:encoded>(c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.</content:encoded><guid isPermaLink="false">https://isc.sans.edu/diary/rss/33646</guid></item><item><title>Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX</title><link>https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/</link><description>&lt;p&gt;Learn how Microsoft Perception and Defender help you counter agentic attacks like ARTEX, from web app pen testing to automated incident remediation.&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/"&gt;Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX&lt;/a&gt; appeared first on &lt;a href="https://www.microsoft.com/en-us/security/blog"&gt;Microsoft Security Blog&lt;/a&gt;.&lt;/p&gt;</description><content:encoded>&lt;p class="wp-block-paragraph"&gt;Agentic offensive frameworks (AOFs) such as ARTEX are changing the speed, scale, and sophistication of cyberattacks. By using AI agents to automate portions of complex attack workflows and adapt their approaches, these frameworks can lower the technical barriers to executing attacks and help threat actors pursue multiple objectives simultaneously at unprecedented pace.&lt;/p&gt;
 
 
@@ -1242,7 +1702,7 @@ gbruneau at isc dot sans dot edu&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://www.schneier.com/blog/archives/2024/06/new-blog-moderation-policy.html"&gt;Blog moderation policy.&lt;/a&gt;&lt;/p&gt;</description><content:encoded>&lt;p&gt;The Monterey Bay Aquarium has a &lt;a href="https://www.youtube.com/watch?v=J2UyOTS3UCE"&gt;two-hour&lt;/a&gt; video from their squid tank. Perfect background video for whatever you&amp;#8217;re doing.&lt;/p&gt;
 &lt;p&gt;One comment: &amp;#8220;42:59 Slight traffic accident results in ink explosion and zoomies.&amp;#8221;&lt;/p&gt;
 &lt;p&gt;As usual, you can also use this squid post to talk about the security stories in the news that I haven&amp;#8217;t covered.&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://www.schneier.com/blog/archives/2024/06/new-blog-moderation-policy.html"&gt;Blog moderation policy.&lt;/a&gt;&lt;/p&gt;</content:encoded><guid isPermaLink="false">https://www.schneier.com/?p=72984</guid><category>Uncategorized</category><category>squid</category></item><item><title>FreshBooks takes accounting platform offline after security threat</title><link>https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/</link><description>Cloud-based accounting and invoicing platform FreshBooks took its systems offline on Thursday after detecting a security threat, leaving customers unable to access their accounts for more than 24 hours. [...]</description><guid isPermaLink="false">https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/</guid><category>Security</category></item><item><title>Polish energy giants hit by cyberattacks disrupting gas station sales</title><link>https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/</link><description>Two major Polish energy firms, Orlen and Tauron, have been hit by cyberattacks that disrupted operations and may have compromised data. [...]</description><guid isPermaLink="false">https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/</guid><category>Security</category></item><item><title>Accelerating the transition to stronger cryptography</title><link>https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/</link><description>&lt;p&gt;The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://www.schneier.com/blog/archives/2024/06/new-blog-moderation-policy.html"&gt;Blog moderation policy.&lt;/a&gt;&lt;/p&gt;</content:encoded><guid isPermaLink="false">https://www.schneier.com/?p=72984</guid><category>Uncategorized</category><category>squid</category></item><item><title>Accelerating the transition to stronger cryptography</title><link>https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/</link><description>&lt;p&gt;The move to post-quantum cryptography will be one of the most consequential security transitions our industry has faced.&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/"&gt;Accelerating the transition to stronger cryptography&lt;/a&gt; appeared first on &lt;a href="https://www.microsoft.com/en-us/security/blog"&gt;Microsoft Security Blog&lt;/a&gt;.&lt;/p&gt;</description><content:encoded>&lt;p class="wp-block-paragraph"&gt;We are facing an AI-accelerated threat landscape—increased vulnerabilities, rapid exploitation, autonomous attacks, and now cryptographic risk.&lt;/p&gt;
 
 
@@ -3609,62 +4069,7 @@ export default defineConfig(({ isPreview }) =&amp;gt; ({
 &lt;p&gt;Unfortunately, many organizations weighed down by tech debt are also now struggling to find help from competent cyber incident response firms, which appear to be understaffed and overwhelmed with incidents involving platforms like ARTEX. From conversations with people at many of the leading incident response companies over the past month, it is clear that hardly any of them are taking on new clients, and most are already struggling to service clients who paid retainers to have the company&amp;#8217;s assistance on-call.&lt;/p&gt;
 &lt;p&gt;Several months of non-stop tech outages, global patch emergencies, breaches and disruptions at banks, airlines and other critical infrastructure providers have left many consumers shaken and feeling powerless. Meanwhile, experts are telling people to get used to these inconveniences, and that organizations should make every effort to reduce the number of Internet-facing devices that require defending. That last bit was a core message of a &lt;a href="https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/" rel="noopener" target="_blank"&gt;new cyber directive&lt;/a&gt; on securing AI issued by the White House on December 11, which instructs agencies to inventory and &amp;#8220;remove any internet exposure that is not operationally necessary.&amp;#8221;&lt;/p&gt;
 &lt;p&gt;There is another lesson to take from all of this uncertainty: the importance of not putting all of your eggs into one basket. Take stock of and reduce your single points of failure, whether it has to do with technology, your finances, or something else that could immediately put you in a bind if it were suddenly unavailable.&lt;/p&gt;
-&lt;p&gt;Some of the world&amp;#8217;s top financial experts are urging the same. Both Australia and New Zealand have been hit by a wave of banking outages and cyber incidents this month. Last week, New Zealand&amp;#8217;s Reserve Bank reportedly took its website offline as a precaution against an unspecified &amp;#8220;potential cybersecurity exploit.&amp;#8221; According to &lt;a href="https://www.1news.co.nz/2026/12/11/reserve-bank-takes-website-offline-over-potential-cyber-exploit/" rel="noopener" target="_blank"&gt;1news.co.nz&lt;/a&gt;, the Reserve Bank apologized for any inconvenience, and actually encouraged New Zealanders to consider opening accounts with a second banking provider to help minimize the impact of future disruptions.&lt;/p&gt;</content:encoded><guid isPermaLink="false">https://krebsonsecurity.com/?p=74668</guid><category>A Little Sunshine</category><category>Latest Warnings</category><category>The Coming Storm</category><category>Time to Patch</category><category>Web Fraud 2.0</category><category>ARTEX</category><category>Cairn</category><category>Censys</category><category>Chris Krebs</category><category>Chris Ueland</category><category>CVE-2026-142748</category><category>Cybersecurity and Infrastructure Security Agency</category><category>CyberStrikeAI</category><category>fbi</category><category>Hunt Intelligence</category><category>Huntress</category><category>Infrawatch</category><category>NorForge</category><category>Patrick Gray</category><category>Risky Business</category><category>Snorre Fagerland</category></item><item><title>Who Can Pull the Plug on December 24&amp;#x3f;, (Wed, Dec 16th)</title><link>https://isc.sans.edu/diary/rss/33628</link><description>&lt;p&gt;It is December 16 (UTC). In eight days, many of the people who normally make the hard calls will be somewhere else. Family dinners. Airports. Phones on silent in a coat pocket.&lt;/p&gt;&amp;#xd;</description><content:encoded>&lt;p&gt;It is December 16 (UTC). In eight days, many of the people who normally make the hard calls will be somewhere else. Family dinners. Airports. Phones on silent in a coat pocket.&lt;/p&gt;
-
-&lt;p&gt;&amp;nbsp;&lt;/p&gt;
-
-&lt;p&gt;Attackers know this. Holidays have long been a favorite time to strike, because response is slower and the people who decide are harder to reach.&lt;/p&gt;
-
-&lt;p&gt;&amp;nbsp;&lt;/p&gt;
-
-&lt;p&gt;Most teams I work with have the technical part handled. Your analysts know how to isolate a host. Your engineers know how to shut down a VPN or pull an internet-facing server off the network. That is not the problem.&lt;/p&gt;
-
-&lt;p&gt;&amp;nbsp;&lt;/p&gt;
-
-&lt;p&gt;The problem is permission.&lt;/p&gt;
-
-&lt;p&gt;&amp;nbsp;&lt;/p&gt;
-
-&lt;p&gt;Ask your on-call analyst this question today: &amp;ldquo;If you saw ransomware running on a file server at 2 AM on Christmas Eve, what would you do, and who would you call?&amp;rdquo; If they hesitate, you have found your gap. It is not a technical gap. It is a leadership gap.&lt;/p&gt;
-
-&lt;p&gt;&amp;nbsp;&lt;/p&gt;
-
-&lt;p&gt;Decision rights rarely get written down. In a normal week, that does not matter. The CISO is a text message away, the business owner answers on the second ring, and everyone is aligned in a few minutes. During the holidays, those minutes turn into hours. Hours of waiting for a call back while the encryption spreads.&lt;/p&gt;
-
-&lt;p&gt;&amp;nbsp;&lt;/p&gt;
-
-&lt;p&gt;You can fix this before you leave for the break. Answer these five questions this week, write the answers on one page, and put that page where the on-call person will actually see it.&lt;/p&gt;
-
-&lt;p&gt;&amp;nbsp;&lt;/p&gt;
-
-&lt;p style="margin-left: 40px;"&gt;1. Who is allowed to take a revenue-generating system offline without asking first?&lt;/p&gt;
-
-&lt;p style="margin-left: 40px;"&gt;2. What is the threshold? &amp;ldquo;Confirmed malicious code running on a server&amp;rdquo; is a threshold. &amp;ldquo;Use your judgment&amp;rdquo; is not.&lt;/p&gt;
-
-&lt;p style="margin-left: 40px;"&gt;3. Who is the backup when you cannot be reached? A named person with a phone number, not a role.&lt;/p&gt;
-
-&lt;p style="margin-left: 40px;"&gt;4. How long should someone wait for a call back before they act on their own?&lt;/p&gt;
-
-&lt;p style="margin-left: 40px;"&gt;5. Who is allowed to talk to outsiders, such as your insurer, law enforcement, or regulators?&lt;/p&gt;
-
-&lt;p&gt;&amp;nbsp;&lt;/p&gt;
-
-&lt;p&gt;Then do one more thing. Walk that page over to the business leaders whose systems are on it. Tell them, before they leave, that someone on your team may take their system offline while they are away. That conversation is much easier on December 16 than on December 26.&lt;/p&gt;
-
-&lt;p&gt;&amp;nbsp;&lt;/p&gt;
-
-&lt;p&gt;Here is the test I use. If your team would make the same call without you in the room as they would with you there, you have done your job. If they would wait for you, the attacker gets to decide how long that wait is.&lt;/p&gt;
-
-&lt;p&gt;&amp;nbsp;&lt;/p&gt;
-
-&lt;p&gt;What decision would your team be afraid to make without you? Tell us in the comments.&lt;/p&gt;
-
-&lt;p&gt;&amp;nbsp;&lt;/p&gt;
-
-&lt;p&gt;Russell Eubanks&lt;/p&gt;
-
- 
- (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.</content:encoded><guid isPermaLink="false">https://isc.sans.edu/diary/rss/33628</guid></item><item><title>Why Qualys Scored Highest in All Categories in the 2026 GigaOm Radar for Patch Management</title><link>https://blog.qualys.com/category/qualys-insights</link><description>GigaOm scored 27 vendors on what buyers now ask of patching: which fix goes first, how safely it rolls out, where the product can reach, and what proof it leaves. Qualys TruRisk Eliminate earned the highest average in all four scoring categories. Nearly every security leader I speak with is wrestling with two questions at [&amp;#8230;]</description><content:encoded>&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&lt;em&gt;&lt;strong&gt;GigaOm scored 27 vendors on what buyers now ask of patching: which fix goes first, how safely it rolls out, where the product can reach, and what proof it leaves. Qualys TruRisk Eliminate earned the highest average in all four scoring categories&lt;/strong&gt;.&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Some of the world&amp;#8217;s top financial experts are urging the same. Both Australia and New Zealand have been hit by a wave of banking outages and cyber incidents this month. Last week, New Zealand&amp;#8217;s Reserve Bank reportedly took its website offline as a precaution against an unspecified &amp;#8220;potential cybersecurity exploit.&amp;#8221; According to &lt;a href="https://www.1news.co.nz/2026/12/11/reserve-bank-takes-website-offline-over-potential-cyber-exploit/" rel="noopener" target="_blank"&gt;1news.co.nz&lt;/a&gt;, the Reserve Bank apologized for any inconvenience, and actually encouraged New Zealanders to consider opening accounts with a second banking provider to help minimize the impact of future disruptions.&lt;/p&gt;</content:encoded><guid isPermaLink="false">https://krebsonsecurity.com/?p=74668</guid><category>A Little Sunshine</category><category>Latest Warnings</category><category>The Coming Storm</category><category>Time to Patch</category><category>Web Fraud 2.0</category><category>ARTEX</category><category>Cairn</category><category>Censys</category><category>Chris Krebs</category><category>Chris Ueland</category><category>CVE-2026-142748</category><category>Cybersecurity and Infrastructure Security Agency</category><category>CyberStrikeAI</category><category>fbi</category><category>Hunt Intelligence</category><category>Huntress</category><category>Infrawatch</category><category>NorForge</category><category>Patrick Gray</category><category>Risky Business</category><category>Snorre Fagerland</category></item><item><title>Why Qualys Scored Highest in All Categories in the 2026 GigaOm Radar for Patch Management</title><link>https://blog.qualys.com/category/qualys-insights</link><description>GigaOm scored 27 vendors on what buyers now ask of patching: which fix goes first, how safely it rolls out, where the product can reach, and what proof it leaves. Qualys TruRisk Eliminate earned the highest average in all four scoring categories. Nearly every security leader I speak with is wrestling with two questions at [&amp;#8230;]</description><content:encoded>&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;&lt;em&gt;&lt;strong&gt;GigaOm scored 27 vendors on what buyers now ask of patching: which fix goes first, how safely it rolls out, where the product can reach, and what proof it leaves. Qualys TruRisk Eliminate earned the highest average in all four scoring categories&lt;/strong&gt;.&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;
 
 
 
@@ -9564,396 +9969,7 @@ union withsource=EventTable DeviceFileEvents, DeviceProcessEvents
 
 
 &lt;div class="wp-block-button is-style-fill" style="margin: 0 auto 1em; text-align: center;"&gt;&lt;a class="wp-block-button__link has-white-color has-text-color has-background" href="https://www.brighttalk.com/webcast/11673/668920" style="background-color: #ed2e26;"&gt;Register Now&lt;/a&gt;&lt;/div&gt;</content:encoded><guid isPermaLink="false">https://blog.qualys.com/?p=44534</guid><category>Patch Tuesday</category><category>Vulnerabilities and Threat Research</category><category>Adobe</category><category>Microsoft</category></item><item><title>Microsoft Exchange Zero-Day Hits Webmail as 212,000 OWA Services Remain Exposed</title><link>https://www.techrepublic.com/article/news-microsoft-exchange-server-zero-day-december-2026/</link><description>&lt;p&gt;Microsoft confirmed attacks on an Exchange Server webmail flaw. See which deployments are affected and how to check that temporary protection is active.&lt;/p&gt;
-&lt;p&gt;The post &lt;a href="https://www.techrepublic.com/article/news-microsoft-exchange-server-zero-day-december-2026/"&gt;Microsoft Exchange Zero-Day Hits Webmail as 212,000 OWA Services Remain Exposed&lt;/a&gt; appeared first on &lt;a href="https://www.techrepublic.com"&gt;TechRepublic&lt;/a&gt;.&lt;/p&gt;</description><guid isPermaLink="false">https://www.techrepublic.com/article/news-microsoft-exchange-server-zero-day-december-2026/</guid><category>Cybersecurity</category><category>Microsoft</category><category>News</category><category>Security</category><category>CVE-2026-145693</category><category>Exchange Online</category><category>Exchange Server SE</category><category>microsoft exchange</category><category>Outlook Web Access</category><category>vulnerability management</category><category>webmail security</category><category>zero day</category></item><item><title>The Pre-Quantum Review: Seven Questions to Answer Before You Migrate</title><link>https://blog.qualys.com/category/qualys-insights</link><description>Post-quantum migration will take years. But you can start planning today with the evidence already in your security tools. Most post-quantum conversations start with the algorithms: which one, which key size, which vendor supports it. That is the second half of the work. The first half is knowing what you have, and very few organizations [&amp;#8230;]</description><content:encoded>&lt;p class="wp-block-paragraph"&gt;&lt;em&gt;&lt;strong&gt;Post-quantum migration will take years. But you can start planning today with the evidence already in your security tools.&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Most post-quantum conversations start with the algorithms: which one, which key size, which vendor supports it. That is the second half of the work. The first half is knowing what you have, and very few organizations do.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The last two big cryptographic changes, retiring SHA-1 and retiring old TLS versions, each took the industry about a decade. The delay was rarely the new cryptography. It was finding the old cryptography and working out what would break when it was switched off.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;So before a migration plan, run a review. Here are the seven questions it should answer, the most common mistakes we see, and what a good first 90 days looks like.&lt;/p&gt;
-
-
-
-&lt;span id="more-44526"&gt;&lt;/span&gt;
-
-
-
-&lt;hr class="wp-block-separator has-alpha-channel-opacity" /&gt;
-
-
-
-&lt;p class="has-text-align-center wp-block-paragraph"&gt;&lt;strong&gt;Join us on December 17 for additional insights on preparing for Post-quantum.&lt;/strong&gt;&lt;/p&gt;
-
-
-
-&lt;div class="wp-block-button is-style-fill" style="margin: 0 auto 1em; text-align: center;"&gt;&lt;a class="wp-block-button__link has-white-color has-text-color has-background" href="https://www.brighttalk.com/webcast/11673/681113" style="background-color: #ed2e26;"&gt;Register Today&lt;/a&gt;&lt;/div&gt;
-
-
-
-&lt;hr class="wp-block-separator has-alpha-channel-opacity" /&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="why-this-is-now-a-leadership-issue"&gt;Why this is now a leadership issue&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In 2026, post-quantum cryptography stopped being a research topic and became a governance one. A &lt;a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/" rel="noopener" target="_blank"&gt;June executive order&lt;/a&gt; and &lt;a href="https://www.whitehouse.gov/wp-content/uploads/2026/06/M-26-15-Execution-of-the-Migration-to-Post-Quantum-Cryptography.pdf" rel="noopener" target="_blank"&gt;OMB memo M-26-15&lt;/a&gt; gave U.S. federal agencies firm dates: quantum-safe key exchange by the end of 2030 and signatures by the end of 2031, both resting on &amp;#8220;a dynamic, continuously updated inventory of all cryptographic assets.&amp;#8221; NIST finalized its &lt;a href="https://csrc.nist.gov/pubs/ir/8547/final" rel="noopener" target="_blank"&gt;transition plan&lt;/a&gt; in October. On December 2, the NSA told national security system owners to &amp;#8220;immediately accelerate.&amp;#8221; The next day NIST said it will publish a faster retirement timeline for RSA and elliptic curves, and Chrome set the first hard date of all: from March 15, 2027, it will stop trusting certificates issued under CA keys on the P-256 curve, about a quarter of the certificates it trusts today. Microsoft Edge follows on the same date. Several of the largest cloud and internet providers have pulled their own targets forward to 2029, and &lt;a href="https://blog.cloudflare.com/project-quantum-leap/" rel="noopener" target="_blank"&gt;one has since moved to 2027.&lt;/a&gt; For boards, the question is no longer whether quantum computing matters, but whether exposure is shrinking on schedule.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="two-clocks-two-priorities"&gt;Two clocks, two priorities&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A capable quantum computer would break today&amp;#8217;s public-key cryptography in two ways: it could read data that was encrypted years earlier, and it could forge the signatures that prove software, devices, and websites are genuine. The day that becomes possible is often called Q-Day. The two threats run on different clocks, and the difference between them decides what you migrate first.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;The harvest clock.&lt;/strong&gt; Traffic protected by today&amp;#8217;s key exchange can be recorded now and decrypted once a capable quantum computer exists. Nothing has to be broken today, only stored. If your data must stay secret for 10 years, this clock is already running. Quantum-safe key exchange, available today, protects everything recorded from now on, but not what has already been captured.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;The forgery clock.&lt;/strong&gt; Signatures on certificates, software updates, firmware, and tokens can be forged once that computer exists, not before. This clock starts later, but what it protects, such as roots of trust and firmware signing keys, is the slowest to change.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;So key exchange on systems carrying long-lived secrets comes first. Signatures come next, starting with whatever is hardest to replace. Treat them as two migrations and report them separately, never under one &amp;#8220;quantum-safe&amp;#8221; label.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;nbsp;Nobody can date Q-Day, and no plan should depend on one. What keeps falling is the cost: in 2019, researchers &lt;a href="https://arxiv.org/abs/1905.09749" rel="noopener" target="_blank"&gt;estimated&lt;/a&gt; breaking RSA-2048 would take about 20 million noisy qubits; in May 2025, one of the same authors at Google &lt;a href="https://arxiv.org/abs/2505.15917" rel="noopener" target="_blank"&gt;put it under one million&lt;/a&gt;. Every revision shrinks the margin for data that must stay secret for a decade.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="what-the-ai-cryptography-news-changes"&gt;What the AI cryptography news changes&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;In the space of a week, AI added a new pressure to both clocks. On November 30, Anthropic published research, discovered by an internal Claude model, describing a quantum algorithm that attacks the structured lattices behind ML-KEM and ML-DSA asymptotically faster than known methods. It does not break either standard: its authors and the Cryptography Incident Review Group both describe its cost as &amp;#8220;galactic,&amp;#8221; and the group recommended continuing the transition. On December 5, &lt;a href="https://www.anthropic.com/news/joint-statement-cryptography" rel="noopener" target="_blank"&gt;Anthropic and OpenAI said&lt;/a&gt; their unreleased models had separately found weaknesses in some of the cryptography that protects the internet today. The findings do not affect NIST&amp;#8217;s post-quantum standards, which rely on different mathematics, and both companies plan to move their own systems to post-quantum cryptography in the first half of 2027.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The lesson is not that post-quantum cryptography failed. It is that cryptanalysis no longer waits for quantum hardware. That changes three things:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Migration is the defense, not the risk.&lt;/strong&gt; The weaknesses were found in cryptography in use today, not in the new standards.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;No single algorithm should be a single point of failure.&lt;/strong&gt; Hybrid key exchange, which pairs schemes built on different mathematics, and systems that can swap one scheme for another are now the baseline.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Speed of change beats choice of algorithm.&lt;/strong&gt; The organizations that respond fastest to the next finding will be those that already know where every algorithm is used.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-
-
-
-&lt;h2 class="wp-block-heading" id="what-regulators-ask-for-first"&gt;What regulators ask for first&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The mandates differ in wording and force, but they agree on the first move: an inventory, then a plan.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-table is-style-stripes"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Who&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;Date&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;What is due&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;US federal civilian agencies&lt;/td&gt;&lt;td&gt;End 2030 / end 2031&lt;/td&gt;&lt;td&gt;Quantum-safe key exchange, then signatures, on high-value systems&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;US national security systems (CNSA 2.0)&lt;/td&gt;&lt;td&gt;2027 / 2030 to 2033&lt;/td&gt;&lt;td&gt;New purchases quantum-safe; exclusive use by product category&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;NIST IR 8547&lt;/td&gt;&lt;td&gt;2030 / 2035&lt;/td&gt;&lt;td&gt;RSA and elliptic curves deprecated, then disallowed (faster timeline announced December 3; new dates pending)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Chrome and Edge root programs&lt;/td&gt;&lt;td&gt;March 15, 2027&lt;/td&gt;&lt;td&gt;Certificates whose chain includes a root or intermediate CA on a P-256 key are no longer trusted&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Saudi Central Bank (SAMA)&lt;/td&gt;&lt;td&gt;Dec 31, 2026, then Mar 31, 2027&lt;/td&gt;&lt;td&gt;Cryptographic inventory, then a quantum risk assessment&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;EU coordinated roadmap&lt;/td&gt;&lt;td&gt;End 2026 / 2030 / 2035&lt;/td&gt;&lt;td&gt;National roadmaps and first inventories; high-risk use cases; the rest&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;UK NCSC&lt;/td&gt;&lt;td&gt;2028 / 2031 / 2035&lt;/td&gt;&lt;td&gt;Discovery and plan; highest-priority systems; completion&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;India (National Quantum Mission roadmap)&lt;/td&gt;&lt;td&gt;Dec 2027 to Dec 2029&lt;/td&gt;&lt;td&gt;Critical infrastructure: inventory, priority systems, full adoption (targets, not yet law)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Singapore (CSA)&lt;/td&gt;&lt;td&gt;End 2031 / 2035&lt;/td&gt;&lt;td&gt;Critical infrastructure owners complete migration; other organizations follow&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Australia (ASD)&lt;/td&gt;&lt;td&gt;End 2030&lt;/td&gt;&lt;td&gt;Stop using traditional asymmetric cryptography&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;PCI DSS 4.0 (requirement 12.3.3)&lt;/td&gt;&lt;td&gt;In force since March 2025&lt;/td&gt;&lt;td&gt;Document and review cipher suites and protocols in use at least every 12 months&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Dates are as published at the time of writing and vary in legal force; confirm the ones that apply to you. The pattern holds: inventory first, by 2028 at the latest, high-risk systems around 2030, everything by 2035. Expect these to tighten: NIST has said a faster timeline is coming, and regulators in Germany and Italy have said their dates may come forward.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="the-seven-questions-of-a-pre-quantum-review"&gt;The seven questions of a pre-quantum review&lt;/h2&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;1. Where is our cryptography?&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;nbsp;A useful inventory covers five surfaces: data in transit (TLS, SSH, VPN), data at rest (storage, databases, and the keys that wrap them), trust (certificates, signing keys, tokens), the libraries and runtimes that implement it all, and the hardware and firmware underneath. A list of certificates covers part of one.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Those surfaces span every environment you run. In a hybrid cloud, a single transaction can cross a cloud load balancer, a container, and an on-premises database, with its keys held in a cloud key management service, and each hop can use different cryptography. Map the whole path, not just the parts you manage. Where a cloud provider controls the settings, ask what its services support today.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Two rules keep the inventory honest. Record where each fact came from, because a configured setting, a stored certificate, and an observed connection are different kinds of evidence. And treat a gap as unknown, never as a pass.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;2. Which data has to stay secret the longest?&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This turns an inventory into a priority list. Ask data owners one question: if this traffic were readable in 2035, would it matter? Health records, financial histories, identity data, designs, and government material usually do. Systems carrying them go first, whatever their vulnerability score says.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;3. What will each server accept?&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A server that negotiates TLS 1.3 with hybrid quantum-safe key exchange can still accept TLS 1.0, and the attacker chooses which. Reviews that record only the best case overstate readiness. Record every protocol version, key exchange group, and cipher each service accepts. Likewise, encryption enabled is not quantum-safe: TLS 1.3 makes post-quantum key exchange possible, but does not prove it is in use.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;4. Can the software and hardware actually do it?&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Check which software handles each asset&amp;#8217;s encryption: the operating system, a runtime such as Java, a bundled library, or device firmware. One server can have several. One library can also sit inside many products, so a single weakness can reach all of them at once. As AI speeds up the search for those weaknesses, organizations &lt;a href="https://cloudsecurityalliance.org/accelerating-pqc" rel="noopener" target="_blank"&gt;may have less time to respond&lt;/a&gt;. Then sort every asset into three groups:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Ready.&lt;/strong&gt; Supported and switched on. Nothing more to do.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;A setting away.&lt;/strong&gt; Supported but off. A configuration change, done in days.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Upgrade or replace.&lt;/strong&gt; The software or device cannot do it.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Work the second group for quick wins, but plan the third first: upgrades and replacements need testing, budget, and procurement, and they are what make organizations miss deadlines. Meanwhile, stop the third group from growing: a build-pipeline check can fail any new image or release that ships outdated or non-quantum-capable crypto libraries, and code scanning finds weak algorithms written into the application itself.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Hardware belongs here too. The NSA&amp;#8217;s December 2 guidance urges checking that equipment has the capacity for future algorithm updates, and prioritizing quantum-resistant firmware signatures and hardware roots of trust, which can be impossible to change after purchase. &amp;nbsp;Ask the same of anything you buy with a ten-year life, and put three questions to every supplier: which versions support standardized post-quantum cryptography today, what is on by default, and how you can verify what is actually in use.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;5. What breaks if we change it?&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This is where real projects stall. Quantum-safe key exchange needs TLS 1.3, so old versions have to go, and nobody is sure which internal application, partner connection, or monthly batch job still depends on them. Answer with evidence, not guesswork: record which protocol each client uses over a full month, &amp;nbsp;fix the ones still on old versions, then make the change with a tested way to roll it back.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;6. Are our certificates and keys ready for a swap?&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Public certificate authorities do not yet issue quantum-safe certificates, so you cannot buy readiness here. You can make replacement fast. Public certificate lifetimes will fall to 47 days by 2029, which forces automated renewal anyway. One date arrives sooner. From March 15, 2027, Chrome and Edge will reject any certificate whose chain includes a P-256 CA key, whatever key your own certificate uses. Most affected certificates expire before then and will move at renewal, but check pinned intermediates, hand-built chain bundles, and any certificate valid past that date. An automated estate is one renewal cycle from quantum-safe certificates once they arrive. A manual one is years away.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Stored data needs the same look. AES-256 is not the weak point; the key that wraps the data key can be. Where that key is RSA or elliptic curve, as in some database encryption, imported keys and public-key-encrypted backups, anyone who copies the data and its wrapped key can unlock it later. Re-wrap the data key with a symmetric or quantum-safe key. The data needs no re-encryption, though copies taken before the change stay exposed.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;7. Which mandates apply, and what evidence will they want?&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&amp;nbsp;List each mandate that applies to you, what it requires, and the evidence you will need to show you have met it. Increasingly, that is a cryptographic bill of materials (CBOM): a structured, exportable record of algorithms, protocols, certificates, keys, and libraries, and where each is used. &amp;nbsp;Build it once, in a standard format, and use the same record to answer every mandate instead of keeping a separate spreadsheet for each. And keep it live: a point-in-time spreadsheet is stale the next time a standard or a vendor&amp;#8217;s support changes.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="five-things-teams-get-wrong"&gt;Five things teams get wrong&lt;/h2&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Treating it as a certificate project.&lt;/strong&gt; Certificates are the most visible cryptography and, apart from one browser deadline in March 2027, the part you can do least about today. The urgent exposure is key exchange.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Asking a yes-or-no question.&lt;/strong&gt; &amp;#8220;Is it quantum-safe?&amp;#8221; will be &amp;#8220;no&amp;#8221; for almost every asset for years. A server with quantum-safe key exchange that still accepts old protocols gets the same &amp;#8220;no&amp;#8221; as one that has done nothing. Grade each asset from A+ to F instead, so progress and the next step are visible.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Counting stop-gaps as migration.&lt;/strong&gt; A proxy in front of a legacy application, a quantum-safe edge, or separately delivered keys can protect traffic while you plan. Use them, but they do not change the asset, and regulators do not count them as migrated.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Waiting for the standards.&lt;/strong&gt; NIST finalized the core standards in 2024, and hybrid key exchange is on by default in major browsers and current TLS libraries. For key exchange, there is nothing left to wait for.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Pausing for every headline.&lt;/strong&gt; When AI-assisted cryptanalysis made headlines in late 2026, the ONCD, NSA, and CISA said recent advances did not present an immediate and widespread threat, and the same day the NSA urged an immediate move to post-quantum cryptography. The answer to changing guidance is crypto agility: an inventory and a plan you can re-run, not a one-time project.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="what-good-looks-like-in-90-days"&gt;What good looks like in 90 days&lt;/h2&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;Do not wait 90 days to show progress. On December 4, Qualys joined dozens of organizations in a &lt;a href="https://cloudsecurityalliance.org/accelerating-pqc" rel="noopener" target="_blank"&gt;Cloud Security Alliance joint statement&lt;/a&gt; urging an accelerated transition, starting with one critical service within the next 30 days: map where it encrypts, establishes trust, and signs; name an owner for each dependency, including suppliers; and set a date to test the migration. That pilot becomes the template for the rest.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Days 1 to 30: see it.&lt;/strong&gt; One inventory across the five surfaces, built from the scanners, agents, certificate inventory, and cloud connectors you already run. Data owners have named the systems carrying long-lived secrets.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Days 31 to 60: grade it.&lt;/strong&gt; Every asset is graded, with the reason, so you know how many are a setting away, an upgrade away, or due for replacement. Client evidence is being collected for the first protocol changes.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Days 61 to 90: plan it.&lt;/strong&gt; A plan ranked by data lifetime and exposure, a first CBOM, mandate evidence mapped, PQC questions added to procurement, and a crypto check agreed for the build pipeline. The first low-risk configuration changes are done and verified.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;None of this needs a new sensor in most environments. It needs a new question asked of data you already collect.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="what-to-tell-your-board"&gt;What to tell your board&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;A board does not need the cipher list. It needs three answers, kept current:&lt;/p&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Exposure.&lt;/strong&gt; How much long-lived sensitive data still crosses quantum-vulnerable key exchange, and where.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Progress.&lt;/strong&gt; How many assets sit at each grade, and what moved since the last report.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Obligations.&lt;/strong&gt; Which mandates and contracts apply, their dates, and the evidence ready for each.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If those answers come from one live source, the program is under control. If someone rebuilds them by hand before every meeting, it is not.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="how-qualys-can-help"&gt;How Qualys can help&lt;/h2&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;The foundation is the hard part, and you can build it now&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Only some of the seven questions are about cryptography. The rest are problems security teams have fought for years: one inventory of every asset, knowing which systems matter most and who owns them, and tracking a fix through to done. A post-quantum program that has to build all that first will spend its first year on plumbing.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;This is the work &lt;strong&gt;&lt;a href="https://www.qualys.com/apps/enterprise-trurisk-management" rel="noopener" target="_blank"&gt;Qualys Enterprise TruRisk Management (ETM)&lt;/a&gt;&lt;/strong&gt; already does. ETM brings assets and findings from Qualys sensors and your other security tools into one inventory, adds business context and ownership, ranks by risk, and drives remediation. The same sensors already collect the cryptographic facts a review needs: the protocols, key exchange, and ciphers each service accepts; certificates and where they are installed; software, libraries, and runtimes; cloud keys and storage settings.&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;The first step toward post-quantum readiness is not a new cryptography tool. It is that foundation, across on-premises, cloud, containers, and applications.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;What Qualys already answers today&lt;/h3&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Qualys already answers much of the review from data you collect today. Post-quantum key-exchange detection (QID 38994) runs on the network scans you already use, across hosts, web applications, and your external attack surface, and the rest of the platform supplies the inventory, business context, and remediation around it.&lt;/p&gt;
-
-
-
-&lt;figure class="wp-block-table is-style-stripes"&gt;&lt;table class="has-fixed-layout"&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;&lt;strong&gt;Question&lt;/strong&gt;&lt;/td&gt;&lt;td&gt;&lt;strong&gt;What Qualys answers today&lt;/strong&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;1. Where is our cryptography?&lt;/td&gt;&lt;td&gt;&amp;nbsp;Certificates and where they are installed (Certificate View); TLS versions and ciphers across hosts, web applications, and the external attack surface (VMDR, TotalAppSec (or WAS), EASM); software and library versions (CSAM); TLS settings on cloud services (TotalCloud)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2. Which data must stay secret longest?&lt;/td&gt;&lt;td&gt;Business context, criticality and ownership on every asset (ETM)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3. What will each server accept?&lt;/td&gt;&lt;td&gt;&amp;nbsp;Post-quantum key-exchange support per server, including partial support behind load balancers (QID 38994 on VMDR, Certificate View, TotalAppSec (or WAS), and EASM scans); old TLS and weak cipher detections (VMDR) &amp;nbsp;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;4. Can the software and hardware do it?&lt;/td&gt;&lt;td&gt;End-of-life and end-of-support dates (CSAM); a PQC Asset Readiness view in five states, from Quantum-Safe Ready to Legacy TLS (Certificate View)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5. What breaks if we change it?&lt;/td&gt;&lt;td&gt;Configuration changes and upgrades applied and verified (Patch Management, TruRisk Eliminate)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;6. Are certificates and keys ready for a swap?&lt;/td&gt;&lt;td&gt;Signature algorithm, key size, chain and expiry for every certificate (Certificate View)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;7. Which mandates apply?&lt;/td&gt;&lt;td&gt;Reporting across assets, owners and business units (ETM)&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/figure&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Today&amp;#8217;s detection covers key exchange &amp;#8211; the urgent exposure&lt;/strong&gt;. Signatures, keys at rest, controls, and the readiness grade come next.&lt;/p&gt;
-
-
-
-&lt;h3 class="wp-block-heading"&gt;What comes next: an intelligence layer for PQC&amp;nbsp;&lt;/h3&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;Today&amp;#8217;s data tells you what is there. The next step is knowing what it means. That a server runs a given library version is a fact. Whether that version can do quantum-safe key exchange, what the fix is, and which mandate cares is intelligence. ETM PQC will add that intelligence to ETM through TruLens, our knowledge base and enrichment engine. It will add four things:&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;TruLens for PQC.&lt;/strong&gt; The Qualys Threat Research Unit will maintain a reference of what is and is not quantum-safe across protocols, ciphers, libraries, runtimes, operating systems, cloud services, and vendors, along with changes in standards and mandates. It will include end-of-life dates, because a product its vendor no longer updates will never become quantum-safe. You will be able to look up any version, mandate, or fix, or have TruLens attach that knowledge to your assets automatically.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Coverage from code to runtime.&lt;/strong&gt; The same checks will extend across cloud services, workloads, containers, and code, with monitoring of live traffic to verify which TLS and cryptography each connection actually uses, not just what a server is configured to offer.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Controls and a readiness grade.&lt;/strong&gt; Enriched findings will be tested against controls, and each asset graded from A+ to F, so you can report progress long before anything is fully quantum-safe.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Evidence you can hand over.&lt;/strong&gt; Compliance reporting by mandate and a CBOM export.&lt;/li&gt;
-&lt;/ul&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;Customers already on ETM have the inventory, context, and workflow it relies on in place.&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="see-it-for-your-environment"&gt;See it for your environment&lt;/h2&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;If you already run Qualys, much of your first inventory may already be in your scan data. Your Technical Account Manager can walk you through what it shows today: which servers support post-quantum key exchange, which still accept old TLS versions, and where your certificates are installed. To start, speak to your Technical Account Manager (TAM).&lt;/p&gt;
-
-
-
-&lt;p class="wp-block-paragraph"&gt;&lt;strong&gt;Start with the inventory. Every regulator does.&lt;/strong&gt;&lt;/p&gt;
-
-
-
-&lt;h2 class="wp-block-heading" id="faqs"&gt;&lt;strong&gt;FAQs&lt;/strong&gt;&lt;/h2&gt;
-
-
-
-&lt;ul class="wp-block-list"&gt;
-&lt;li&gt;&lt;strong&gt;Did AI break post-quantum encryption?&lt;/strong&gt;&lt;br /&gt;No. On November 30, Anthropic published four research papers describing a theoretical quantum attack on the math behind ML-KEM and ML-DSA. The papers themselves say it is not practical against the standardized parameters, and independent reviewers, including the UK NCSC, agree. The NIST post-quantum standards have not changed.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Is RSA or elliptic-curve cryptography broken?&lt;/strong&gt;&lt;br /&gt;&amp;nbsp;No practical break has been publicly demonstrated. The NSA says discoveries disclosed by AI companies affect the security of some cryptographic systems in use today, without naming algorithms. A joint US government statement says they &amp;#8220;do not present an immediate and widespread threat.&amp;#8221; The UK NCSC&amp;#8217;s chief technology officer has called the finding behind the warning &amp;#8220;new&amp;#8221; and &amp;#8220;valid&amp;#8221;. RSA and elliptic curves were already scheduled for retirement; treat this as a reason to move sooner.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Do we know when a quantum computer will break RSA?&lt;/strong&gt;&lt;br /&gt;&amp;nbsp;No, and that hasn&amp;#8217;t changed. Published estimates of the quantum resources needed have come down in recent years, and Google has set 2029 as the target for its own migration.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Is my HTTPS already post-quantum?&lt;/strong&gt;&lt;br /&gt;&amp;nbsp;Possibly, between a modern browser and a large CDN. It takes both ends: your own servers, APIs, and service-to-service traffic often still use classical key exchange. Test what each live host actually negotiates; don&amp;#8217;t rely on the configuration.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Do I need to replace my certificates because of Chrome and Edge?&lt;/strong&gt;&lt;br /&gt;Only if a CA in the chain uses a P-256 key and the certificate is still valid on March 15, 2027. Your own key type does not matter. Check the chain your servers actually send, and ask your CA or platform when it will switch its default.&lt;/li&gt;
-
-
-
-&lt;li&gt;&lt;strong&gt;Do I need to act if I don&amp;#8217;t sell to government?&lt;/strong&gt;&lt;br /&gt;&amp;nbsp;Yes. Traffic recorded today can be decrypted later. The NSA advisory applies only to US national security systems, but these dates reach everyone else through contracts, customer security reviews and audits, and regulators in the EU, UK and Saudi Arabia have set their own.&lt;/li&gt;
-&lt;/ul&gt;</content:encoded><guid isPermaLink="false">https://blog.qualys.com/?p=44526</guid><category>Qualys Insights</category><category>ETM</category><category>Post-Quantum Cryptography</category><category>PQC</category></item><item><title>Some US Banks Sent Hashed Social Security Numbers to Reddit and X</title><link>https://www.techrepublic.com/article/news-bank-application-forms-hashed-ssns-reddit-x/</link><description>&lt;p&gt;Researchers found that forms at eight U.S. banks and credit unions sent hashed personal data, including Social Security numbers, before applicants hit Submit.&lt;/p&gt;
+&lt;p&gt;The post &lt;a href="https://www.techrepublic.com/article/news-microsoft-exchange-server-zero-day-december-2026/"&gt;Microsoft Exchange Zero-Day Hits Webmail as 212,000 OWA Services Remain Exposed&lt;/a&gt; appeared first on &lt;a href="https://www.techrepublic.com"&gt;TechRepublic&lt;/a&gt;.&lt;/p&gt;</description><guid isPermaLink="false">https://www.techrepublic.com/article/news-microsoft-exchange-server-zero-day-december-2026/</guid><category>Cybersecurity</category><category>Microsoft</category><category>News</category><category>Security</category><category>CVE-2026-145693</category><category>Exchange Online</category><category>Exchange Server SE</category><category>microsoft exchange</category><category>Outlook Web Access</category><category>vulnerability management</category><category>webmail security</category><category>zero day</category></item><item><title>Some US Banks Sent Hashed Social Security Numbers to Reddit and X</title><link>https://www.techrepublic.com/article/news-bank-application-forms-hashed-ssns-reddit-x/</link><description>&lt;p&gt;Researchers found that forms at eight U.S. banks and credit unions sent hashed personal data, including Social Security numbers, before applicants hit Submit.&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://www.techrepublic.com/article/news-bank-application-forms-hashed-ssns-reddit-x/"&gt;Some US Banks Sent Hashed Social Security Numbers to Reddit and X&lt;/a&gt; appeared first on &lt;a href="https://www.techrepublic.com"&gt;TechRepublic&lt;/a&gt;.&lt;/p&gt;</description><guid isPermaLink="false">https://www.techrepublic.com/article/news-bank-application-forms-hashed-ssns-reddit-x/</guid><category>Cybersecurity</category><category>Internet</category><category>News</category><category>Privacy</category><category>Security</category><category>Social Media</category><category>advertising pixels</category><category>data privacy</category><category>hashing</category><category>online banking</category><category>Reddit</category><category>social security numbers</category><category>third-party tracking</category><category>x</category></item><item><title>RustScan – Fast Port Scanner That Hands Open Ports to Nmap</title><link>https://www.darknet.org.uk/2026/12/rustscan-fast-port-scanner-nmap/</link><description>Install RustScan 2.4.1, scan all 65,535 ports, hand the open ones to Nmap, adjust the batch size and open-file limit, and avoid the config file that silently overrides your flags.</description><guid isPermaLink="false">https://www.darknet.org.uk/?p=551157</guid><category>Hacking Tools</category><category>CTF</category><category>Kali Linux</category><category>network scanning</category><category>nmap</category><category>port scanner</category><category>Rust</category><category>RustScan</category></item><item><title>7th December– Threat Intelligence Report</title><link>https://research.checkpoint.com/2026/7th-december-threat-intelligence-report/</link><description>&lt;p&gt;For the latest discoveries in cyber research for the week of 7th December, please download our Threat Intelligence Bulletin. TOP ATTACKS AND BREACHES Nexcol, Canada’s export permit system for military equipment, has suffered a cyberattack that exposed at least 125,000 files and affected approximately 4,600 individuals and organizations. The attack also disrupted the Canadian military’s [&amp;#8230;]&lt;/p&gt;
 &lt;p&gt;The post &lt;a href="https://research.checkpoint.com/2026/7th-december-threat-intelligence-report/"&gt;7th December– Threat Intelligence Report&lt;/a&gt; appeared first on &lt;a href="https://research.checkpoint.com"&gt;Check Point Research&lt;/a&gt;.&lt;/p&gt;</description><content:encoded>&lt;p&gt;For the latest discoveries in cyber research for the week of 7th December, please download our &lt;a href="https://research.checkpoint.com/wp-content/uploads/2026/12/Threat_Intelligence_News_2026-12-07.pdf"&gt;Threat Intelligence Bulletin&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;TOP ATTACKS AND BREACHES&lt;/strong&gt;&lt;/p&gt;
